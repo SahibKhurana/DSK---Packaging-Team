@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>DSK packing screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="แพ็คของ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f2b);--ink:light-dark(#11132b,#f1f2ff);--mute:light-dark(#555a78,#adb3d9);--line:light-dark(#d5d8ea,#333a70);--card:light-dark(#fff,#171c47);--soft:light-dark(#eef0ff,#20265c);--blue:#2331d9;--link:light-dark(#2331d9,#aab3ff);--red:#d3152e;--redtxt:light-dark(#c01028,#ff9aa6);--redsoft:light-dark(#ffe9ec,#4a1330);--yel:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans Thai","Noto Sans Thai",Thonburi,"Leelawadee UI",Loma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:12px;padding:8px 18px;background:var(--soft);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible,.file:focus-within{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #11132b}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+header{background:var(--blue);color:#fff;padding-top:16px}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+h1{font-size:30px;line-height:1.15;font-weight:700;margin-right:auto}
+header button{background:#ffffff24;color:#fff}
+.live{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:12px}
+.live b{font-weight:600}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#7dffb0;margin-right:8px}
+.off .dot{background:var(--yel)}
+.prog{flex:1 1 240px;display:flex;gap:12px;align-items:center;justify-content:flex-end}
+#ptxt{white-space:nowrap;flex:none}.bar{flex:0 1 220px;height:12px;border-radius:9px;background:#ffffff3d;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{border-radius:14px 14px 0 0;padding:10px 8px;font-size:18px;line-height:1.25}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs span{display:block;font-size:28px;font-weight:700;line-height:1.1}
+.demo{background:var(--yel);color:#11132b;font-size:15px}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding-block:8px}
+.demo p{flex:1 1 260px}.demo button{background:#11132b;color:#fff;min-height:44px;font-size:15px}
+.demo button.quiet{background:transparent;color:#11132b;text-decoration:underline;padding-inline:8px}
+main{padding-block:20px 90px}
+.filters{display:grid;gap:10px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid transparent;display:flex;gap:8px;align-items:center;padding:6px 14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ch{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.ch::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--c);box-shadow:0 0 0 1.5px light-dark(#fff,#ffffff90)}
+section h2{display:flex;justify-content:space-between;gap:10px;border-radius:12px;padding:8px 16px;margin:20px 0 12px;font-size:21px;background:var(--soft)}
+section.u0 h2{background:var(--red);color:#fff}section.u1 h2{background:var(--yel);color:#11132b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:12px;text-align:left;padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--card);font-weight:400}
+.u0 .card{border-color:var(--red)}
+.card.new{background:light-dark(#fffbe0,#3a3823)}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.no{font-size:15px;color:var(--mute);overflow-wrap:anywhere}.no b{color:var(--ink);font-size:22px}
+.tag{font-size:15px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--soft)}
+.tag.r{background:var(--redsoft);color:var(--redtxt)}.tag.y{background:var(--yel);color:#11132b}
+.it{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;line-height:1.3}
+.it svg{width:52px;height:52px;display:block}.it small{display:block;color:var(--mute);font-size:14px}
+.q{font-size:26px;font-weight:700;white-space:nowrap}
+.go{margin-top:auto;background:var(--blue);color:#fff;border-radius:12px;text-align:center;font-weight:600;font-size:18px;padding:12px}
+.empty{padding:50px 16px;text-align:center;font-size:21px;font-weight:600;color:var(--mute)}
+.pri{background:var(--blue);color:#fff}
+.lrow{display:grid;grid-template-columns:auto 84px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrow input,.all input{width:30px;height:30px;accent-color:var(--blue);margin:9px}
+.ph{width:84px;height:64px;padding:0;border-radius:10px;overflow:hidden;background:var(--soft);min-height:0;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.all{display:flex;align-items:center;gap:6px;font-weight:600}
+.tool{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+#q{flex:1 1 260px;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--card)}
+.note{color:var(--mute);font-size:15px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100%);max-width:100%;max-height:100%;border-radius:20px;overflow:auto}
+dialog::backdrop{background:#080a24c0}
+.in{padding:20px;display:grid;gap:16px}
+.in h2{font-size:26px;line-height:1.2}
+.tick{display:grid;grid-template-columns:52px 1fr auto 40px;width:100%;text-align:left;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);font-weight:400;padding:12px;line-height:1.3}
+.tick i{width:36px;height:36px;border:3px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.tick[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}.tick[aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+.tick svg{width:52px;height:52px}.tick i svg{width:24px;height:24px;opacity:0}.tick[aria-pressed=true] i svg{opacity:1}
+.tick small{display:block;color:var(--mute);font-size:14px}
+.big{min-height:68px;font-size:21px;width:100%;display:grid;place-items:center;border-radius:14px;font-weight:600;text-align:center;padding:8px 14px}
+.file{position:relative;cursor:pointer;background:var(--blue);color:#fff}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.file.dis{opacity:.45}.file.dis input{pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.shot{width:100%;max-height:42vh;object-fit:contain;border-radius:14px;background:#11132b;display:block}
+.names{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.names button{font-size:22px;min-height:72px}
+.names [aria-pressed=true]{background:var(--blue);color:#fff}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.lab{background:#fff;color:#000;border:2px solid #000;padding:12px;font-size:14px;display:grid;gap:6px}
+.lab b{font-size:18px}.code{height:52px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 5px,#000 5px 9px,#fff 9px 11px,#000 11px 12px,#fff 12px 16px)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#11132b;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5}
+#toast button{background:var(--yel);color:#11132b;min-height:44px}
+@media(max-width:600px){.wrap{padding-inline:16px}h1{font-size:25px;flex-basis:100%}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
+</style></head><body>
+<header id="head"><div class="wrap">
+<div class="top"><h1 data-t="title"></h1><button id="who"></button><button id="lang"></button></div>
+<div class="live"><span role="status"><i class="dot"></i><b id="upd"></b></span><span id="next"></span><button id="ref" data-t="refresh"></button><div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div></div>
+<div class="tabs" role="tablist"><button role="tab" id="t0"></button><button role="tab" id="t1"></button><button role="tab" id="t2"></button></div>
+</div></header>
+<div class="demo"><div class="wrap"><p data-t="demo"></p><button id="sim" data-t="sim"></button><button id="reset" class="quiet"></button></div></div>
+<main class="wrap" id="main"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const TX={
+title:['ออเดอร์ที่ต้องแพ็ค','Orders to pack'],refresh:['อัปเดตตอนนี้','Update now'],
+demo:['ตัวอย่างสำหรับทดลอง: ออเดอร์ทั้งหมดเป็นข้อมูลสมมติ ยังไม่เชื่อมต่อกับ ZORT','Demo: every order here is made up. Not connected to ZORT.'],
+sim:['จำลองออเดอร์ใหม่','Simulate a new order'],reset:['เริ่มใหม่','Start over'],reset2:['แตะอีกครั้งเพื่อลบทั้งหมด','Tap again to clear everything'],
+t0:['ต้องแพ็ค','To pack'],t1:['พิมพ์ใบจัดส่ง','Print labels'],t2:['เสร็จแล้ว','Finished'],
+packer:['ผู้แพ็ค','Packer'],updated:['อัปเดตล่าสุด','Last updated'],nextin:['อัปเดตอีกครั้งใน','Next update in'],
+offline:['ไม่มีอินเทอร์เน็ต รายการอาจไม่ล่าสุด','No internet. This list may be out of date'],
+prog:['วันนี้แพ็คแล้ว','Packed today'],all:['ทุกช่องทาง','All channels'],other:['อื่น ๆ','Other'],
+uall:['ทุกความเร่งด่วน','Any urgency'],u0:['ส่งวันนี้','Ship today'],u1:['ส่งพรุ่งนี้','Ship tomorrow'],u2:['ยังไม่ด่วน','Not urgent'],
+nodate:['ไม่มีวันส่ง','No ship date'],by:['ส่งภายใน','Ship by'],isnew:['ใหม่','New'],pcs:['ชิ้น','pcs'],orders:['ออเดอร์','orders'],
+start:['เริ่มแพ็ค','Start packing'],none:['ไม่มีออเดอร์ที่ต้องแพ็คในตัวกรองนี้','No orders to pack in this filter'],
+ticks:['แตะสินค้าแต่ละรายการเมื่อใส่กล่องแล้ว','Tap each item once it is in the box'],one:['ใส่สินค้าลงกล่อง แล้วถ่ายรูป','Put the item in the box, then take a photo'],
+take:['ถ่ายรูปพัสดุ','Take a photo of the parcel'],tickfirst:['แตะสินค้าให้ครบก่อนถ่ายรูป','Tap every item before the photo'],
+sample:['ไม่มีกล้อง? ใช้รูปตัวอย่าง','No camera? Use a sample photo'],retake:['ถ่ายใหม่','Retake'],ok:['ยืนยัน แพ็คเสร็จแล้ว','Confirm, it is packed'],check:['รูปชัดเจนไหม?','Is the photo clear?'],
+close:['ปิด','Close'],badimg:['เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่','That photo could not be opened. Try again'],
+packed:['แพ็คเสร็จแล้ว','Packed'],undo:['ย้อนกลับ','Undo'],newo:['มีออเดอร์ใหม่','New orders'],nonew:['ไม่มีออเดอร์ใหม่','No new orders'],
+selall:['เลือกทั้งหมด','Select all'],print:['พิมพ์ใบจัดส่งที่เลือก','Print selected labels'],nolab:['ไม่มีใบจัดส่งที่ต้องพิมพ์','No labels to print'],
+back:['กลับไปแพ็คใหม่','Back to packing'],preview:['ใบจัดส่ง','Delivery labels'],pnote:['ในระบบจริง ปุ่มนี้จะส่งใบจัดส่งจริงไปที่เครื่องพิมพ์ ตัวอย่างนี้ยังไม่พิมพ์กระดาษ','In the real version this sends the real label to the printer. The demo does not print.'],
+printed:['พิมพ์แล้ว ติดบนกล่องแล้ว','Printed and stuck on the box'],to:['ผู้รับ','To'],samplel:['ตัวอย่าง ห้ามใช้ส่งจริง','Sample, not for shipping'],
+search:['ค้นหาเลขออเดอร์','Search by order number'],keep:['เก็บรูปไว้ 3 สัปดาห์ แล้วลบอัตโนมัติ','Photos are kept for 3 weeks, then deleted automatically'],
+del:['ลบรูปวันที่','Photo deleted on'],nophoto:['ลบรูปแล้ว','Photo deleted'],nofound:['ไม่พบออเดอร์นี้','No order found'],
+order:['เลขออเดอร์','Order'],time:['เวลาแพ็ค','Packed at'],choose:['ใครกำลังแพ็ค?','Who is packing?'],items:['สินค้า','Items'],relabel:['พิมพ์ใบจัดส่งอีกครั้ง','Print the label again'],nostore:['เครื่องนี้บันทึกข้อมูลไม่ได้ รูปจะหายเมื่อปิดหน้า','This device cannot save. Photos are lost when the page closes']};
+const CH={tt:['TikTok','#000'],sp:['Shopee','#ee4d2d'],lz:['Lazada','#4a1fd1'],ot:['Facebook','#1877f2']};
+const PACK=[['นก','Nok'],['เอ็ม','Em'],['ฝน','Fon']];
+const PR=[['เทปสะท้อนแสง 2 นิ้ว สีเหลือง','Reflective tape 2 in, yellow','#ffd21f'],['เทปสะท้อนแสง 2 นิ้ว สีแดง','Reflective tape 2 in, red','#e0202f'],['เทปสะท้อนแสง 1 นิ้ว สีขาว','Reflective tape 1 in, white','#e8ebf2'],['เทปผ้า 2 นิ้ว สีดำ','Cloth tape 2 in, black','#2a2c38'],['เทปผ้า 2 นิ้ว สีน้ำเงิน','Cloth tape 2 in, blue','#2450d6'],['เทปผ้า 3 นิ้ว สีเขียว','Cloth tape 3 in, green','#1d8a4c'],['เทปกาวสองหน้า 1 นิ้ว','Double-sided tape 1 in','#d9b98a'],['เทปตีเส้นพื้น สีส้ม','Floor marking tape, orange','#ff7a1a']];
+const DAY=864e5,KEEP=21,EVERY=300;
+let S,L=0,tab=0,fc='all',fu='all',sel=new Set(),left=EVERY,cur=null,q='',armed=0,tt,store=true,view='';
+const t=k=>TX[k][L],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mid=(d=new Date())=>+new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const loc=()=>L?'en-GB':'th-TH';
+const day=x=>new Date(x).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'});
+const clock=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const urg=o=>o.due==null?2:o.due<=mid()?0:o.due<=mid(new Date(mid()+DAY*1.5))?1:2;
+const roll=c=>`<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 24v10c0 7 8 12 18 12s18-5 18-12V24z" fill="${c}"/><path d="M8 24v10c0 7 8 12 18 12V36C16 36 8 31 8 24z" fill="#0002"/><ellipse cx="26" cy="22" rx="18" ry="12" fill="${c}" stroke="#0004" stroke-width="1.5"/><ellipse cx="26" cy="22" rx="9" ry="6" fill="#8a6238"/><ellipse cx="26" cy="23.5" rx="7" ry="4" fill="#4d3319"/></svg>`;
+const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6" fill="none" stroke="#fff" stroke-width="4"/></svg>';
+
+function mk(ch,off,items,cod,ago,extra){
+  const n=S.n++,d=new Date(),p=x=>String(x).padStart(2,'0'),tail=String(1000+(n*3571)%9000);
+  const no=ch=='sp'?String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'DEMO'+tail:ch=='lz'?'100000000000'+tail:ch=='tt'?'58000000000000'+tail:'SO-DEMO-'+tail;
+  return{id:n,ch,no,due:off==null?null:mid(new Date(mid()+DAY*(off+.5))),items,cod:!!cod,at:Date.now()-ago*6e4,st:0,seed:1,...extra};
+}
+function sampleShot(col,no){
+  const c=document.createElement('canvas');c.width=640;c.height=480;const x=c.getContext('2d'),P=(f,...a)=>{x.fillStyle=f;x.beginPath();a.forEach(([i,j])=>x.lineTo(i,j));x.fill()};
+  P('#8f98a3',[0,0],[640,0],[640,480],[0,480]);P('#c9ced4',[0,170],[640,170],[640,480],[0,480]);
+  P('#0003',[110,390],[560,390],[600,430],[150,440]);
+  P('#c99a62',[110,190],[430,190],[430,410],[110,410]);P('#a87a45',[430,190],[540,140],[540,350],[430,410]);P('#dfb57f',[110,190],[220,140],[540,140],[430,190]);
+  P(col,[245,190],[295,190],[295,410],[245,410]);P(col,[245,190],[355,140],[405,140],[295,190]);
+  P('#fff',[130,300],[232,300],[232,390],[130,390]);x.fillStyle='#111';for(let i=0;i<18;i++)x.fillRect(138+i*5,310,1+i%3,34);
+  x.font='bold 15px sans-serif';x.fillText('#'+no.slice(-4),138,372);
+  return c.toDataURL('image/jpeg',.72);
+}
+function seedPack(){
+  const I=(...a)=>a;
+  S.o.push(mk('tt',0,I([0,2]),1,95),mk('sp',0,I([3,1],[4,1],[6,3]),0,80),mk('lz',0,I([1,5]),0,41),
+  mk('tt',1,I([2,1]),0,150),mk('tt',1,I([0,3],[1,3]),1,132),mk('lz',1,I([7,2]),0,120),mk('tt',1,I([5,1]),1,66),mk('sp',1,I([6,10]),0,52),
+  mk('sp',null,I([3,2]),0,210),mk('sp',null,I([4,1],[3,1]),0,190),mk('tt',2,I([6,2]),0,175),mk('lz',3,I([0,1]),1,160),mk('ot',null,I([7,4],[0,2]),0,140));
+}
+function fresh(){
+  S={n:1,o:[],who:S?.who??0,L,day:mid()};seedPack();
+  [['tt',2,0,1,18],['sp',2,1,0,46],['lz',1,2,1,9],['sp',1,0,3,27],['tt',1,4,2,33],['tt',2,0,7,DAY/6e4*2],['sp',2,3,4,DAY/6e4*9],['lz',2,1,6,DAY/6e4*20]].forEach(([ch,st,who,p,ago])=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);o.st=st;o.who=who%3;o.done=Date.now()-ago*6e4;o.photo=sampleShot(PR[p][2],o.no);S.o.push(o)});
+}
+const db=new Promise(r=>{try{const q=indexedDB.open('dsk-packing-demo',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+async function save(){const d=await db,fail=()=>{if(store){store=false;toast(t('nostore'))}};if(!d)return fail();try{const x=d.transaction('s','readwrite');x.objectStore('s').put(S,'state');x.onabort=fail}catch{fail()}}
+async function load(){const d=await db;if(!d)return null;return new Promise(r=>{try{const x=d.transaction('s').objectStore('s').get('state');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}catch{r(null)}})}
+function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.photo&&o.done<old)delete o.photo})}
+
+const chan=o=>`<span class="ch" style="--c:${CH[o.ch][1]}">${CH[o.ch][0]}</span>`;
+const num=o=>`<span class="no">${o.no.slice(0,-4)}<b>${o.no.slice(-4)}</b></span>`;
+const due=o=>{const u=urg(o);return`<span class="tag ${['r','y',''][u]}">${u<2?t('u'+u):o.due==null?t('nodate'):t('by')+' '+day(o.due)}</span>`};
+const item=([p,n])=>`${roll(PR[p][2])}<span>${PR[p][L]}<small>DEMO-${String(p+1).padStart(3,'0')}</small></span><span class="q">× ${n}</span>`;
+const list=n=>S.o.filter(o=>o.st==n);
+
+function head(){
+  document.documentElement.lang=L?'en':'th';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('who').textContent=t('packer')+': '+PACK[S.who][L];$('lang').textContent=L?'ภาษาไทย':'English';$('lang').lang=L?'th':'en';
+  $('reset').textContent=t(armed?'reset2':'reset');
+  [0,1,2].forEach(i=>{const b=$('t'+i);b.setAttribute('aria-selected',tab==i);b.innerHTML=`<span>${list(i).length}</span>${t('t'+i)}`});
+  const d=S.o.filter(o=>o.st&&o.done>=mid()).length,a=d+list(0).length;
+  $('ptxt').textContent=`${t('prog')} ${d} / ${a}`;$('pbar').style.width=(a?d/a*100:0)+'%';time();
+}
+function time(){const on=navigator.onLine!==false;$('head').classList.toggle('off',!on);
+  $('upd').textContent=on?t('updated')+' '+clock(S.upd||Date.now()):t('offline');
+  $('next').textContent=on?`${t('nextin')} ${left/60|0}:${String(left%60).padStart(2,'0')}`:''}
+function render(){head();
+  const m=$('main');
+  if(tab==0){
+    const all=list(0),C=k=>k=='all'||k,okc=o=>fc=='all'||o.ch==fc,oku=o=>fu=='all'||urg(o)==fu;
+    const chip=(g,k,h,n,on)=>`<button data-${g}="${k}" aria-pressed="${on}">${h} <span>${n}</span></button>`;
+    const sh=all.filter(o=>okc(o)&&oku(o)).sort((a,b)=>urg(a)-urg(b)||a.at-b.at);
+    m.innerHTML=`<div class="filters"><div class="chips">${chip('u','all',t('uall'),all.filter(okc).length,fu=='all')}${[0,1,2].map(u=>chip('u',u,t('u'+u),all.filter(o=>okc(o)&&urg(o)==u).length,fu===u)).join('')}</div>
+    <div class="chips">${chip('c','all',t('all'),all.filter(oku).length,fc=='all')}${Object.keys(CH).map(k=>chip('c',k,`<span class="ch" style="--c:${CH[k][1]}">${k=='ot'?t('other'):CH[k][0]}</span>`,all.filter(o=>oku(o)&&o.ch==k).length,fc==k)).join('')}</div></div>`+
+    (sh.length?[0,1,2].map(u=>{const g=sh.filter(o=>urg(o)==u);return g.length?`<section class="u${u}"><h2><span>${t('u'+u)}</span><span>${g.length} ${t('orders')}</span></h2><div class="grid">${g.map(o=>`<button class="card ${o.fresh?'new':''}" data-open="${o.id}"><span class="row">${chan(o)}${num(o)}</span><span class="row" style="justify-content:flex-start">${o.fresh?`<span class="tag y">${t('isnew')}</span>`:''}${u==2?due(o):''}${o.cod?'<span class="tag">COD</span>':''}<span class="note">${clock(o.at)}</span></span>${o.items.map(i=>`<span class="it">${item(i)}</span>`).join('')}<span class="go">${t('start')}</span></button>`).join('')}</div></section>`:''}).join(''):`<p class="empty">${t('none')}</p>`);
+  }else if(tab==1){
+    const g=list(1).sort((a,b)=>urg(a)-urg(b)||a.done-b.done);sel=new Set([...sel].filter(i=>g.some(o=>o.id==i)));
+    m.innerHTML=g.length?`<div class="tool"><label class="all"><input type="checkbox" id="all" ${sel.size==g.length?'checked':''}>${t('selall')}</label><button class="pri" id="print" ${sel.size?'':'disabled'}>${t('print')} (${sel.size})</button></div>`+
+    g.map(o=>`<div class="lrow"><input type="checkbox" data-sel="${o.id}" aria-label="${o.no}" ${sel.has(o.id)?'checked':''}>${thumb(o)}<div>${num(o)}<div class="row" style="justify-content:flex-start">${chan(o)}${due(o)}</div></div><button data-back="${o.id}">${t('back')}</button></div>`).join(''):`<p class="empty">${t('nolab')}</p>`;
+  }else{
+    m.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}"><p class="note">${t('keep')}</p></div><div id="hist"></div>`;hist();
+  }
+}
+const thumb=o=>`<button class="ph" data-see="${o.id}" aria-label="${o.no}">${o.photo?`<img alt="" src="${o.photo}">`:t('nophoto')}</button>`;
+function hist(){const g=list(2).filter(o=>o.no.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.done-a.done);
+  $('hist').innerHTML=g.map(o=>`<div class="lrow d" style="grid-template-columns:${innerWidth>600?'84px 1fr auto':''}">${thumb(o)}<div>${num(o)}<div>${chan(o)}</div></div><div>${PACK[o.who][L]}, ${day(o.done)} ${clock(o.done)}</div></div>`).join('')||`<p class="empty">${t('nofound')}</p>`}
+
+function show(h,v=''){view=v;$('dlg').innerHTML=`<div class="in">${h}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function sheet(){const o=cur.o,multi=o.items.length>1,ready=!multi||cur.tk.size==o.items.length;
+  const top=`<div class="row"><div class="row">${chan(o)}${due(o)}${o.cod?'<span class="tag">COD</span>':''}</div><button data-x>${t('close')}</button></div>${num(o)}`;
+  if(cur.photo)return show(`${top}<h2>${t('check')}</h2><img class="shot" alt="" src="${cur.photo}"><div class="chips" style="align-items:center"><b>${t('packer')}</b>${PACK.map((n,i)=>`<button data-w="${i}" aria-pressed="${S.who==i}">${n[L]}</button>`).join('')}</div><div class="two"><button class="big" data-retake>${t('retake')}</button><button class="big pri" data-ok>${t('ok')}</button></div>`,'sheet');
+  show(`${top}<h2>${t(multi?'ticks':'one')}</h2>${o.items.map((i,k)=>multi?`<button class="tick" data-tk="${k}" aria-pressed="${cur.tk.has(k)}">${item(i)}<i>${TICK}</i></button>`:`<div class="it">${item(i)}</div>`).join('')}
+  <label class="big file ${ready?'':'dis'}">${t(ready?'take':'tickfirst')}<input id="cam" type="file" accept="image/*" capture="environment" aria-label="${t('take')}" ${ready?'':'disabled'}></label>
+  <button data-sample ${ready?'':'disabled'}>${t('sample')}</button>`,'sheet')}
+function labels(ids){cur={ids};show(`<div class="row"><h2>${t('preview')} (${ids.length})</h2><button data-x>${t('close')}</button></div><div class="labels">${ids.map(i=>S.o.find(o=>o.id==i)).map(o=>`<div class="lab"><b>${CH[o.ch][0]}${o.cod?' · COD':''}</b><div class="code"></div><span>${o.no}</span><span>${t('to')}: ส****ย ก****</span><span>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</span><b style="font-size:14px">${t('samplel')}</b></div>`).join('')}</div><p class="note">${t('pnote')}</p><button class="big pri" data-printed>${t('printed')}</button>`,'labels')}
+function see(o){cur={o};show(`<div class="row"><h2>${t('order')} ${o.no.slice(-4)}</h2><button data-x>${t('close')}</button></div>${o.photo?`<img class="shot" alt="" src="${o.photo}">`:`<p class="empty">${t('nophoto')}</p>`}<dl><dt>${t('order')}</dt><dd>${o.no}</dd><dt>${t('items')}</dt><dd>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</dd><dt>${t('packer')}</dt><dd>${PACK[o.who][L]}</dd><dt>${t('time')}</dt><dd>${day(o.done)} ${clock(o.done)}</dd>${o.photo?`<dt>${t('del')}</dt><dd>${day(o.done+KEEP*DAY)}</dd>`:''}</dl>${o.st==2?`<button data-relabel>${t('relabel')}</button>`:''}`,'see')}
+function names(){show(`<div class="row"><h2>${t('choose')}</h2><button data-x>${t('close')}</button></div><div class="names">${PACK.map((n,i)=>`<button data-who="${i}" aria-pressed="${S.who==i}">${n[L]}</button>`).join('')}</div>`,'names')}
+const shut=()=>$('dlg').close();
+let undo=null;
+function toast(m,u){clearTimeout(tt);undo=u;$('toast').innerHTML=`<span>${m}</span>${u?`<button id="undo">${t('undo')}</button>`:''}`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
+function arrive(k){
+  S.o.forEach(o=>delete o.fresh);const R=n=>Math.random()*n|0;
+  for(let i=0;i<k;i++){const ch=['tt','sp','lz'][R(3)],a=R(8),it=[[a,1+R(4)]];if(R(3)==0)it.push([(a+3)%8,1+R(3)]);S.o.push(mk(ch,[0,1,2][R(3)],it,R(3)==0,0,{fresh:1}))}
+  S.upd=Date.now();left=EVERY;purge();save();render();toast(k?`${t('newo')}: ${k}`:t('nonew'))}
+function unpack(o){o.st=0;delete o.photo;delete o.done;delete o.who;save();render()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,input');if(!b)return;const d=b.dataset,f=i=>S.o.find(o=>o.id==i);
+  if(b.id[0]=='t'&&b.role=='tab'||/^t[012]$/.test(b.id)){tab=+b.id[1];render()}
+  else if(b.id=='lang'){L=1-L;S.L=L;save();render()}
+  else if(b.id=='who')names();
+  else if(b.id=='ref')arrive(Math.random()*3|0);
+  else if(b.id=='sim'){tab=0;fc=fu='all';arrive(1)}
+  else if(b.id=='reset'){if(armed){armed=0;fresh();S.upd=Date.now();left=EVERY;tab=0;fc=fu='all';q='';sel.clear();$('toast').hidden=true;save();render()}else{armed=1;head();setTimeout(()=>{armed=0;head()},4000)}}
+  else if(b.id=='undo'){$('toast').hidden=true;undo?.()}
+  else if(b.id=='all'){const g=list(1);sel=new Set(b.checked?g.map(o=>o.id):[]);render();$('all').focus()}
+  else if(b.id=='print')labels([...sel]);
+  else if(d.u!=null){fu=d.u=='all'?'all':+d.u;render()}
+  else if(d.c){fc=d.c;render()}
+  else if(d.open){cur={o:f(d.open),tk:new Set()};delete cur.o.fresh;sheet()}
+  else if(d.sel){const i=+d.sel;sel.has(i)?sel.delete(i):sel.add(i);render();document.querySelector(`[data-sel="${i}"]`)?.focus()}
+  else if(d.back)unpack(f(d.back));
+  else if(d.see)see(f(d.see));
+  else if('x'in d)shut();
+  else if(d.who!=null){S.who=+d.who;save();shut();render()}
+  else if(d.w!=null){S.who=+d.w;save();sheet();head();document.querySelector(`[data-w="${d.w}"]`)?.focus()}
+  else if(d.tk!=null){const k=+d.tk;cur.tk.has(k)?cur.tk.delete(k):cur.tk.add(k);sheet();document.querySelector(`[data-tk="${k}"]`)?.focus()}
+  else if('sample'in d){cur.photo=sampleShot(PR[cur.o.items[0][0]][2],cur.o.no);sheet()}
+  else if('retake'in d){cur.photo=null;sheet()}
+  else if('ok'in d){const o=cur.o;Object.assign(o,{st:1,photo:cur.photo,who:S.who,done:Date.now()});delete o.seed;sel.add(o.id);save();shut();render();toast(`${t('packed')} ${o.no.slice(-4)}`,()=>{if(o.st==1)unpack(o)})}
+  else if('relabel'in d)labels([cur.o.id]);
+  else if('printed'in d){const g=cur.ids.map(f).filter(o=>o.st==1);g.forEach(o=>{o.st=2;sel.delete(o.id)});save();shut();render();if(g.length)toast(`${t('t2')}: ${g.length}`,()=>{g.forEach(o=>{o.st=1;sel.add(o.id)});save();render()})}
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;hist()}});
+document.addEventListener('change',async e=>{if(e.target.id!='cam')return;const f=e.target.files[0],me=cur;if(!f)return;const u=URL.createObjectURL(f);
+  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);me.photo=c.toDataURL('image/jpeg',.72);if(cur==me&&$('dlg').open)sheet()}
+  catch{show(`<h2>${t('badimg')}</h2><button class="big pri" data-again>${t('retake')}</button>`);document.querySelector('[data-again]').onclick=sheet}
+  finally{URL.revokeObjectURL(u)}});
+$('dlg').addEventListener('close',()=>{cur=null;$('dlg').innerHTML='';render()});
+addEventListener('online',time);addEventListener('offline',time);
+(async()=>{
+  const old=await load();
+  if(old?.o){S=old;L=S.L|0;if(S.day!=mid()){S.o=S.o.filter(o=>!o.seed);S.day=mid();seedPack()}purge()}else fresh();
+  S.upd=Date.now();save();render();
+  setInterval(()=>{if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(1+Math.random()*2|0)}time()},1000);
+})();
+}
+</script></body></html>
