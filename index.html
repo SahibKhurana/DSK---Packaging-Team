@@ -28,7 +28,7 @@ header button{background:#ffffff24;color:#fff}
 .off .dot{background:var(--yel)}
 .prog{flex:1 1 240px;display:flex;gap:12px;align-items:center;justify-content:flex-end}
 #ptxt{white-space:nowrap;flex:none}.bar{flex:0 1 220px;height:12px;border-radius:9px;background:#ffffff3d;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel)}
-.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);gap:6px;overflow-x:auto}
 .tabs button{border-radius:14px 14px 0 0;padding:10px 8px;font-size:18px;line-height:1.25}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs span{display:block;font-size:28px;font-weight:700;line-height:1.1}
@@ -105,12 +105,27 @@ td{padding:11px 10px;border-top:1px solid var(--line);white-space:nowrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#11132b;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5}
 #toast button{background:var(--yel);color:#11132b;min-height:44px}
-@media(max-width:600px){.tile b{font-size:24px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:16px}.logo{height:52px}h1{font-size:25px;flex:1 1 calc(100% - 130px)}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
+
+.msg{border-radius:14px;padding:12px 16px;font-weight:600;border:2px solid var(--line);background:var(--card)}
+.msg.g{background:light-dark(#e2f7ea,#123b27);border-color:#189a55}.msg.b{background:var(--redsoft);border-color:var(--red);color:var(--redtxt)}.msg.w{background:light-dark(#fff8d6,#3a3823);border-color:var(--yel)}
+.msg small{display:block;font-weight:400;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:15px;font-weight:600}
+.steps li{border-radius:9px;padding:3px 12px;background:var(--soft);color:var(--mute)}.steps .now{background:var(--blue);color:#fff}.steps .ok::before{content:"✓ "}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts>*{flex:1 1 180px}
+.dan{background:var(--redsoft);color:var(--redtxt)}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.samples button{font-size:15px;min-height:44px}
+.rrow{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.rrow .acts{justify-content:flex-end}.rrow .acts>*{flex:0 1 auto}
+.rrow.nop{grid-template-columns:1fr auto}
+label.sm2{position:relative;display:grid;place-items:center;min-height:48px;border-radius:12px;padding:8px 18px;font-weight:600;background:var(--blue);color:#fff;overflow:hidden}
+.lab svg{width:100%;height:64px;display:block}
+@media print{body>*:not(#dlg){display:none!important}dialog{position:static;width:auto;max-height:none;overflow:visible}dialog .in>*:not(.labels){display:none!important}.labels{display:block}.lab{width:90mm}}
+@media(max-width:760px){.rrow,.rrow.nop{grid-template-columns:64px 1fr}.rrow.nop{grid-template-columns:1fr}.rrow .acts{grid-column:1/-1;justify-content:flex-start}.ph{width:64px}}
+@media(max-width:600px){.tile b{font-size:24px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:16px}.logo{height:52px}h1{font-size:25px;flex:1 1 calc(100% - 130px)}.tabs button{font-size:14px;padding-inline:4px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
 </style></head><body class="locked">
 <header id="head"><div class="wrap">
 <div class="top"><img class="logo" src="logo.png" alt="DSK" width="356" height="186"><h1 id="title"></h1><b id="who"></b><button id="out" data-t="out"></button><button id="lang"></button></div>
 <div class="live"><span role="status"><i class="dot"></i><b id="upd"></b></span><span id="next"></span><button id="ref" data-t="refresh"></button><div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div></div>
-<div class="tabs" role="tablist"><button role="tab" id="t3"></button><button role="tab" id="t0"></button><button role="tab" id="t1"></button><button role="tab" id="t2"></button></div>
+<div class="tabs" role="tablist" id="tabs"></div>
 </div></header>
 <div class="demo"><div class="wrap"><p data-t="demo"></p><button id="sim" data-t="sim"></button><button id="reset" class="quiet"></button></div></div>
 <main class="wrap" id="main"></main>
@@ -123,21 +138,20 @@ const TX={
 title:['ออเดอร์ที่ต้องแพ็ค','Orders to pack'],refresh:['อัปเดตตอนนี้','Update now'],
 demo:['ตัวอย่างสำหรับทดลอง: ออเดอร์และเวลาทำงานเป็นข้อมูลสมมติ ยังไม่เชื่อมต่อกับ ZORT','Demo: orders and work times here are made up. Not connected to ZORT.'],
 sim:['จำลองออเดอร์ใหม่','Simulate a new order'],reset:['เริ่มใหม่','Start over'],reset2:['แตะอีกครั้งเพื่อลบทั้งหมด','Tap again to clear everything'],
-t0:['ต้องแพ็ค','To pack'],t1:['พิมพ์ใบจัดส่ง','Print labels'],t2:['เสร็จแล้ว','Finished'],
+t0:['ต้องแพ็ค','To pack'],t2:['เสร็จแล้ว','Finished'],t4:['คืนสินค้า','Returns'],t5:['ยกเลิก','Cancelled'],t6:['รออนุมัติ','To approve'],t7:['ประวัติ','History'],
 packer:['ผู้แพ็ค','Packer'],updated:['อัปเดตล่าสุด','Last updated'],nextin:['อัปเดตอีกครั้งใน','Next update in'],
 offline:['ไม่มีอินเทอร์เน็ต รายการอาจไม่ล่าสุด','No internet. This list may be out of date'],
 prog:['วันนี้แพ็คแล้ว','Packed today'],all:['ทุกช่องทาง','All channels'],other:['อื่น ๆ','Other'],
 uall:['ทุกความเร่งด่วน','Any urgency'],u0:['ส่งวันนี้','Ship today'],u1:['ส่งพรุ่งนี้','Ship tomorrow'],u2:['ยังไม่ด่วน','Not urgent'],
 nodate:['ไม่มีวันส่ง','No ship date'],by:['ส่งภายใน','Ship by'],isnew:['ใหม่','New'],pcs:['ชิ้น','pcs'],orders:['ออเดอร์','orders'],
 start:['เริ่มแพ็ค','Start packing'],none:['ไม่มีออเดอร์ที่ต้องแพ็คในตัวกรองนี้','No orders to pack in this filter'],
-ticks:['แตะสินค้าแต่ละรายการเมื่อใส่กล่องแล้ว','Tap each item once it is in the box'],one:['ใส่สินค้าลงกล่อง แล้วถ่ายรูป','Put the item in the box, then take a photo'],
-take:['ถ่ายรูปพัสดุ','Take a photo of the parcel'],tickfirst:['แตะสินค้าให้ครบก่อนถ่ายรูป','Tap every item before the photo'],
-sample:['ไม่มีกล้อง? ใช้รูปตัวอย่าง','No camera? Use a sample photo'],retake:['ถ่ายใหม่','Retake'],ok:['ยืนยัน แพ็คเสร็จแล้ว','Confirm, it is packed'],check:['รูปชัดเจนไหม?','Is the photo clear?'],
+ticks:['แตะสินค้าแต่ละรายการเมื่อใส่กล่องแล้ว','Tap each item once it is in the box'],one:['ใส่สินค้าลงกล่อง','Put the item in the box'],
+take:['ถ่ายรูปพัสดุให้เห็นบาร์โค้ด','Photograph the parcel with its barcode'],tickfirst:['แตะสินค้าให้ครบก่อน','Tap every item first'],
+sample:['ลองด้วยรูปตัวอย่าง:','Try with a sample photo:'],retake:['ถ่ายใหม่','Retake'],check:['รูปนี้ถูกต้องสำหรับออเดอร์นี้ไหม?','Is this the right picture for this order?'],
 close:['ปิด','Close'],badimg:['เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่','That photo could not be opened. Try again'],
 packed:['แพ็คเสร็จแล้ว','Packed'],undo:['ย้อนกลับ','Undo'],newo:['มีออเดอร์ใหม่','New orders'],taken:['ออเดอร์นี้แพ็คไปแล้วในอีกหน้าจอ','This order was already packed on another screen'],nonew:['ไม่มีออเดอร์ใหม่','No new orders'],
-selall:['เลือกทั้งหมด','Select all'],print:['พิมพ์ใบจัดส่งที่เลือก','Print selected labels'],nolab:['ไม่มีใบจัดส่งที่ต้องพิมพ์','No labels to print'],
-back:['กลับไปแพ็คใหม่','Back to packing'],preview:['ใบจัดส่ง','Delivery labels'],pnote:['ในระบบจริง ปุ่มนี้จะส่งใบจัดส่งจริงไปที่เครื่องพิมพ์ ตัวอย่างนี้ยังไม่พิมพ์กระดาษ','In the real version this sends the real label to the printer. The demo does not print.'],
-printed:['พิมพ์แล้ว ติดบนกล่องแล้ว','Printed and stuck on the box'],to:['ผู้รับ','To'],samplel:['ตัวอย่าง ห้ามใช้ส่งจริง','Sample, not for shipping'],
+preview:['ใบจัดส่ง','Delivery labels'],pnote:['ใบนี้เป็นตัวอย่าง ระบบจริงจะใช้ใบจัดส่งจริงจาก ZORT','This is a sample label. The real version will use the real label from ZORT.'],
+to:['ผู้รับ','To'],samplel:['ตัวอย่าง ห้ามใช้ส่งจริง','Sample, not for shipping'],
 search:['ค้นหาเลขออเดอร์','Search by order number'],keep:['เก็บรูปไว้ 3 สัปดาห์ แล้วลบอัตโนมัติ','Photos are kept for 3 weeks, then deleted automatically'],
 del:['ลบรูปวันที่','Photo deleted on'],nophoto:['ลบรูปแล้ว','Photo deleted'],nofound:['ไม่พบออเดอร์นี้','No order found'],
 order:['เลขออเดอร์','Order'],time:['เวลาแพ็ค','Packed at'],choose:['คุณคือใคร?','Who are you?'],pin:['ใส่รหัส 4 หลัก','Enter your 4-digit password'],bad:['รหัสไม่ถูกต้อง ลองอีกครั้ง','Wrong password. Try again'],other2:['เปลี่ยนผู้ใช้','Change user'],erase:['ลบ','Delete'],out:['ออกจากระบบ','Log out'],
@@ -147,7 +161,32 @@ packedn:['ออเดอร์ที่แพ็คแล้ว','Orders packed
 workers:['พนักงาน','Workers'],wname:['ชื่อ','Name'],status:['สถานะ','Status'],on:['กำลังทำงาน','Logged in'],off:['ออกแล้ว','Logged out'],never:['ยังไม่เข้าระบบ','Not logged in yet'],hours:['เวลาที่เข้าระบบ','Time logged in'],
 fair:['ออเดอร์มีขนาดไม่เท่ากัน ดูจำนวนชิ้นประกอบก่อนเปรียบเทียบพนักงาน','Orders differ in size, so check the pieces too before comparing workers.'],
 logs:['เวลาเข้าและออกจากระบบ','Logins and logouts'],lin:['เข้า','Logged in'],lout:['ออก','Logged out'],dur:['ระยะเวลา','Duration'],auto:['ไม่ได้กดออก','did not log out'],
-each:['เวลาที่ใช้แต่ละออเดอร์','Time taken for each order'],took:['ใช้เวลา','Time taken'],started:['จับเวลาตั้งแต่กดเริ่มแพ็คจนถึงยืนยันรูป','Timed from tapping Start packing to confirming the photo.'],more:['ดูเพิ่ม','Show more'],nodata:['ยังไม่มีข้อมูล','Nothing yet'],chn:['ช่องทาง','Channel'],items:['สินค้า','Items'],relabel:['พิมพ์ใบจัดส่งอีกครั้ง','Print the label again'],nostore:['เครื่องนี้บันทึกข้อมูลไม่ได้ รูปจะหายเมื่อปิดหน้า','This device cannot save. Photos are lost when the page closes']};
+each:['เวลาที่ใช้แต่ละออเดอร์','Time taken for each order'],took:['ใช้เวลา','Time taken'],started:['จับเวลาตั้งแต่กดเริ่มแพ็คจนถึงยืนยันรูป','Timed from tapping Start packing to confirming the photo.'],more:['ดูเพิ่ม','Show more'],nodata:['ยังไม่มีข้อมูล','Nothing yet'],chn:['ช่องทาง','Channel'],items:['สินค้า','Items'],relabel:['พิมพ์ใบจัดส่งอีกครั้ง','Print the label again'],
+s1:['ใส่สินค้า','Items'],s2:['ติดใบจัดส่ง','Label'],s3:['ถ่ายรูป','Photo'],s4:['ยืนยัน','Confirm'],
+tolabel:['ต่อไป: พิมพ์ใบจัดส่ง','Next: print the label'],stick:['พิมพ์แล้วติดใบนี้บนกล่อง','Print this label and stick it on the box'],stuck:['ติดบนกล่องแล้ว ไปถ่ายรูป','It is on the box. Take the photo'],doprint:['พิมพ์','Print'],
+again:['ดูใบจัดส่งอีกครั้ง','Show the label again'],half:['ติดใบจัดส่งแล้ว ยังไม่ถ่ายรูป','Label done, photo missing'],dup:['ใบนี้พิมพ์ไปแล้ว อย่าติดซ้ำบนกล่องอื่น','This label was already printed. Do not put a second one on another box.'],
+sgood:['กล่องถูกต้อง','Right parcel'],swrong:['กล่องของออเดอร์อื่น','Wrong parcel'],sbad:['บาร์โค้ดอ่านไม่ได้','Damaged barcode'],
+reading:['กำลังอ่านบาร์โค้ด…','Reading the barcode…'],mok:['บาร์โค้ดตรงกับออเดอร์นี้','The barcode matches this order'],
+mbad:['ผิดกล่อง! บาร์โค้ดนี้เป็นของออเดอร์','Wrong parcel! This barcode belongs to order'],mbad2:['ตรวจสอบกล่อง แล้วถ่ายใหม่','Check the box, then take the photo again.'],
+mno:['อ่านบาร์โค้ดของออเดอร์นี้ไม่ได้','No barcode for this order was found'],mno2:['ถ่ายใกล้ขึ้น ให้เห็นบาร์โค้ดทั้งหมดและไม่เบลอ','Move closer so the whole barcode is sharp and in the picture.'],
+noreader:['โปรแกรมอ่านบาร์โค้ดเปิดไม่ได้ ตรวจอินเทอร์เน็ตแล้วถ่ายใหม่','The barcode reader could not start. Check the internet and retake.'],
+yes:['ใช่ รูปนี้คือออเดอร์','Yes, this is order'],askphoto:['บาร์โค้ดอ่านไม่ได้จริง ๆ ให้แอดมินตรวจ','It still will not read. Let the admin check'],
+iscancel:['ออเดอร์นี้ถูกยกเลิก','This order was cancelled'],qcancel:['ย้ายไปที่ ยกเลิก ใช่ไหม?','Move this order to Cancelled?'],ycancel:['ใช่ ยกเลิกแล้ว','Yes, it is cancelled'],no:['ไม่ใช่ กลับไป','No, go back'],
+cnote:['ออเดอร์ที่ถูกยกเลิก ห้ามแพ็คหรือส่ง','Cancelled orders. Do not pack or send these.'],unbox:['แพ็คไปแล้ว: เอาสินค้าออกจากกล่อง','Already packed: take the items out of the box'],shelf:['เก็บสินค้าเข้าชั้นแล้ว','Items are back on the shelf'],
+nocancel:['ไม่มีออเดอร์ที่ถูกยกเลิก','No cancelled orders'],restore:['ไม่ได้ยกเลิก เอากลับมา','Not cancelled. Bring it back'],byz:['ZORT','ZORT'],
+fix:['มีอะไรผิดพลาด?','Something wrong with this order?'],rephoto:['รูปผิด ถ่ายใหม่','Wrong photo. Take it again'],repack:['ยังแพ็คไม่เสร็จ กลับไปแพ็ค','Not finished. Pack it again'],coming:['ลูกค้าส่งคืน','Customer is returning it'],
+scan:['สแกนพัสดุที่ส่งคืน','Scan a returned parcel'],scan1:['สแกนบาร์โค้ด','Scan the barcode'],rnote:['ถ่ายรูปบาร์โค้ดบนกล่อง ต้องตรงกับใบจัดส่งเดิมจึงจะรับคืนได้','Photograph the barcode on the box. It must match the original label before the return is accepted.'],
+rwait:['รอรับคืน','Waiting to come back'],radm:['รอแอดมินอนุมัติ','Waiting for the admin'],rgot:['รับคืนแล้ว','Returned'],rlost:['พัสดุสูญหาย','Lost parcels'],noret:['ไม่มีรายการ','Nothing here'],
+lost:['พัสดุหาย','Lost parcel'],qlost:['แจ้งว่าพัสดุนี้หายใช่ไหม?','Report this parcel as lost?'],qlost2:['แอดมินต้องอนุมัติก่อนรายการนี้จะหายไป คุณยกเลิกเองไม่ได้','The admin must approve it before it is dismissed. You cannot take this back yourself.'],ylost:['ใช่ พัสดุหาย','Yes, it is lost'],
+found:['ถูกต้อง นี่คือออเดอร์','Match. This is order'],yret:['ยืนยัน รับคืนแล้ว','Confirm, it is returned'],already:['ออเดอร์นี้รับคืนไปแล้ว','This order was already returned'],notsent:['ออเดอร์นี้ยังไม่ได้ส่งออก จึงรับคืนไม่ได้','This order has not been sent, so it cannot be returned'],
+unk:['ไม่พบออเดอร์จากบาร์โค้ดนี้','No order matches this barcode'],askret:['บาร์โค้ดเสียหาย ให้แอดมินตรวจ','Barcode is damaged. Let the admin check'],packpic:['รูปตอนแพ็ค','Photo when packed'],retpic:['รูปตอนรับคืน','Photo when returned'],
+alost:['แจ้งพัสดุหาย','Reported lost'],aret:['รับคืนโดยไม่มีบาร์โค้ด','Return without a readable barcode'],aphoto:['แพ็คโดยอ่านบาร์โค้ดไม่ได้','Packed without a readable barcode'],
+oklost:['อนุมัติ พัสดุหาย','Approve as lost'],nolost:['ไม่อนุมัติ ให้หาต่อ','Reject. Keep looking'],okret:['อนุมัติรับคืน','Approve the return'],noret2:['ไม่อนุมัติ','Reject'],okphoto:['รูปถูกต้อง','The photo is right'],nophoto2:['ให้ถ่ายใหม่','Take it again'],noask:['ไม่มีอะไรรออนุมัติ','Nothing to approve'],
+hnote:['ทุกการกดถูกบันทึกไว้ 3 สัปดาห์ ไม่มีอะไรถูกลบ กดผิดก็ย้อนกลับได้','Every tap that changes an order is kept for 3 weeks. Nothing is deleted, so a wrong tap can be undone.'],
+hadm:['แอดมินเท่านั้น','Admin only'],undone:['ย้อนกลับแล้วโดย','Undone by'],qundo:['ย้อนกลับรายการนี้?','Undo this?'],yundo:['ใช่ ย้อนกลับ','Yes, undo it'],goes:['ออเดอร์จะกลับไปที่','The order goes back to'],older:['มีการแก้ไขใหม่กว่า','Changed again since'],
+k_pack:['แพ็คเสร็จ','Finished packing'],k_label:['พิมพ์และติดใบจัดส่ง','Label printed and stuck on'],k_packq:['แพ็คเสร็จ รอตรวจรูป','Finished, photo to be checked'],k_rephoto:['ให้ถ่ายรูปใหม่','Sent back for a new photo'],k_repack:['ส่งกลับไปแพ็คใหม่','Sent back to packing'],k_cancel:['ยกเลิกออเดอร์','Marked as cancelled'],k_restore:['นำออเดอร์กลับมา','Brought back from cancelled'],k_shelf:['เก็บสินค้าเข้าชั้น','Items put back on the shelf'],
+k_coming:['ลูกค้าส่งคืน','Marked as coming back'],k_ret:['รับคืน (บาร์โค้ดตรง)','Returned, barcode matched'],k_retq:['ขอรับคืนโดยไม่มีบาร์โค้ด','Asked to accept without a barcode'],k_lost:['แจ้งพัสดุหาย','Reported as lost'],k_oklost:['อนุมัติพัสดุหาย','Approved as lost'],k_nolost:['ไม่อนุมัติพัสดุหาย','Rejected as lost'],k_okret:['อนุมัติรับคืน','Approved the return'],k_noret2:['ไม่อนุมัติรับคืน','Rejected the return'],k_okphoto:['ยืนยันรูปถูกต้อง','Approved the photo'],k_nophoto2:['ให้ถ่ายรูปใหม่','Asked for a new photo'],
+saved:['บันทึกแล้ว','Saved'],nostore:['เครื่องนี้บันทึกข้อมูลไม่ได้ รูปจะหายเมื่อปิดหน้า','This device cannot save. Photos are lost when the page closes']};
 const CH={tt:['TikTok','#000'],sp:['Shopee','#ee4d2d'],lz:['Lazada','#4a1fd1'],ot:['Facebook','#1877f2']};
 const PACK=[['นก','Nok'],['เอ็ม','Em'],['ฝน','Fon']],ADMIN=PACK.length,USERS=[...PACK,['แอดมิน','Admin']];
 // Demo only: this file is public, so a password checked here hides the page but does not protect real data.
@@ -156,7 +195,7 @@ const PIN='1234',IDLE=18e5,STALE=18e4;
 let me=null,pick=null,pin='',bad=false,lastAct=Date.now(),span=1,more=20;
 const PR=[['เทปสะท้อนแสง 2 นิ้ว สีเหลือง','Reflective tape 2 in, yellow','#ffd21f'],['เทปสะท้อนแสง 2 นิ้ว สีแดง','Reflective tape 2 in, red','#e0202f'],['เทปสะท้อนแสง 1 นิ้ว สีขาว','Reflective tape 1 in, white','#e8ebf2'],['เทปผ้า 2 นิ้ว สีดำ','Cloth tape 2 in, black','#2a2c38'],['เทปผ้า 2 นิ้ว สีน้ำเงิน','Cloth tape 2 in, blue','#2450d6'],['เทปผ้า 3 นิ้ว สีเขียว','Cloth tape 3 in, green','#1d8a4c'],['เทปกาวสองหน้า 1 นิ้ว','Double-sided tape 1 in','#d9b98a'],['เทปตีเส้นพื้น สีส้ม','Floor marking tape, orange','#ff7a1a']];
 const DAY=864e5,KEEP=21,EVERY=300,MAXQ=20;
-let S,L=0,tab=0,fc='all',fu='all',sel=new Set(),left=EVERY,cur=null,q='',armed=0,tt,store=true,view='';
+let S,L=0,tab=0,fc='all',fu='all',left=EVERY,cur=null,q='',armed=0,tt,store=true,view='';
 const t=k=>TX[k][L],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mid=(d=new Date())=>+new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const loc=()=>L?'en-GB':'th-TH';
@@ -172,16 +211,25 @@ function mk(ch,off,items,cod,ago,extra){
   return{id:n,ch,no,due:off==null?null:mid(new Date(mid()+DAY*(off+.5))),items,cod:!!cod,at:Date.now()-ago*6e4,st:0,seed:1,...extra};
 }
 const shots=new Map();
-const pic=o=>o.photo||(o.shot?shots.get(o.no)||shots.set(o.no,sampleShot(PR[o.items[0][0]][2],o.no)).get(o.no):'');
-function sampleShot(col,no){
-  const c=document.createElement('canvas');c.width=640;c.height=480;const x=c.getContext('2d'),P=(f,...a)=>{x.fillStyle=f;x.beginPath();a.forEach(([i,j])=>x.lineTo(i,j));x.fill()};
+const ph=k=>k?.startsWith('data:')?k:S.ph[k]?.d||'';
+const pic=o=>ph(o.photo)||(o.shot?shots.get(o.no)||shots.set(o.no,sampleShot(o).toDataURL('image/jpeg',.72)).get(o.no):'');
+const trk=o=>'DSKDEMO'+String(o.id).padStart(6,'0');
+// Code 128 (set B): the widths of the bars and gaps for each symbol.
+const C128='212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232'.match(/.{6}/g);
+function bars(txt){const v=[104,...[...txt].map(c=>c.charCodeAt(0)-32)];v.push(v.reduce((a,x,i)=>a+x*(i||1),0)%103);let x=10;const out=[];
+  for(const w of[...v.map(i=>C128[i]),'2331112'])[...w].forEach((n,i)=>{if(i%2==0)out.push([x,+n]);x+=+n});return{b:out,w:x+10}}
+const barSvg=txt=>{const{b,w}=bars(txt);return`<svg viewBox="0 0 ${w} 40" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="${txt}"><path fill="#fff" d="M0 0h${w}v40H0z"/><path d="${b.map(([x,n])=>`M${x} 0h${n}v40h-${n}z`).join('')}"/></svg>`};
+// Draws a parcel photo with a label that the barcode reader can really read. bad = torn label.
+function sampleShot(o,k=1,bad){
+  const col=PR[o.items[0][0]][2],c=document.createElement('canvas');c.width=640*k;c.height=480*k;const x=c.getContext('2d'),P=(f,...a)=>{x.fillStyle=f;x.beginPath();a.forEach(([i,j])=>x.lineTo(i,j));x.fill()};x.scale(k,k);
   P('#8f98a3',[0,0],[640,0],[640,480],[0,480]);P('#c9ced4',[0,170],[640,170],[640,480],[0,480]);
-  P('#0003',[110,390],[560,390],[600,430],[150,440]);
-  P('#c99a62',[110,190],[430,190],[430,410],[110,410]);P('#a87a45',[430,190],[540,140],[540,350],[430,410]);P('#dfb57f',[110,190],[220,140],[540,140],[430,190]);
-  P(col,[245,190],[295,190],[295,410],[245,410]);P(col,[245,190],[355,140],[405,140],[295,190]);
-  P('#fff',[130,300],[232,300],[232,390],[130,390]);x.fillStyle='#111';for(let i=0;i<18;i++)x.fillRect(138+i*5,310,1+i%3,34);
-  x.font='bold 15px sans-serif';x.fillText('#'+no.slice(-4),138,372);
-  return c.toDataURL('image/jpeg',.72);
+  P('#0003',[70,420],[560,420],[600,450],[110,460]);
+  P('#c99a62',[70,170],[450,170],[450,440],[70,440]);P('#a87a45',[450,170],[560,110],[560,370],[450,440]);P('#dfb57f',[70,170],[190,110],[560,110],[450,170]);
+  P(col,[240,170],[290,170],[290,440],[240,440]);P(col,[240,170],[355,110],[405,110],[290,170]);
+  P('#fff',[100,235],[424,235],[424,410],[100,410]);x.fillStyle='#000';const{b,w}=bars(trk(o)),m=1.5,x0=262-w*m/2;b.forEach(([i,n])=>x.fillRect(x0+i*m,250,n*m,80));
+  x.font='bold 17px sans-serif';x.fillText(trk(o),120,356);x.font='15px sans-serif';x.fillText('#'+o.no.slice(-4),120,384);
+  if(bad){P('#c99a62',[90,228],[250,225],[215,290],[300,345],[95,350]);P('#fff9',[215,240],[424,240],[424,340],[300,345])}
+  return c;
 }
 function seedPack(){
   const I=(...a)=>a;
@@ -190,20 +238,25 @@ function seedPack(){
   mk('sp',null,I([3,2]),0,210),mk('sp',null,I([4,1],[3,1]),0,190),mk('tt',2,I([6,2]),0,175),mk('lz',3,I([0,1]),1,160),mk('ot',null,I([7,4],[0,2]),0,140));
 }
 function seedDone(){
-  const old=(ch,st,who,p,ago,took)=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);Object.assign(o,{st,who,shot:1,took,done:Date.now()-ago*6e4});S.o.push(o)};
+  const old=(ch,st,who,p,ago,took,x)=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);Object.assign(o,{st,who,shot:1,took,lab:1,done:Date.now()-ago*6e4,...x});S.o.push(o)};
   // Sample shifts for today and the two days before: [worker, minutes logged in, minutes between orders]
   [0,1,2].forEach(d=>[[0,128,12],[1,121,16],[2,112,14]].forEach(([w,len,gap],i)=>{
     const end=d*1440+6+i*9+d*7;S.log.push({id:'demo'+d+w,u:w,in:Date.now()-(end+len)*6e4,out:Date.now()-end*6e4,seed:1});
-    for(let k=0,m=end+4;m<end+len-8;k++,m+=gap+(k*5+w)%4)old(['tt','sp','lz'][(k+w)%3],d||k?2:1,w,(k*3+w+d)%8,m,(170+(k*83+w*47+d*31)%200)*1e3)}));
+    for(let k=0,m=end+4;m<end+len-8;k++,m+=gap+(k*5+w)%4)old(['tt','sp','lz'][(k+w)%3],2,w,(k*3+w+d)%8,m,(170+(k*83+w*47+d*31)%200)*1e3)}));
   old('sp',2,1,4,9*1440,265e3);old('lz',2,0,6,20*1440,310e3);
+  const ago=m=>Date.now()-m*6e4;
+  old('sp',4,0,3,6*1440,240e3);old('tt',4,1,1,5*1440,215e3);old('lz',4,2,2,8*1440,260e3);
+  old('tt',6,1,0,12*1440,205e3,{ask:'lost',askby:2,askat:ago(75)});old('sp',5,2,5,7*1440,230e3,{rat:ago(190),rby:0});
+  old('lz',2,0,7,95,225e3,{noscan:1});
+  const c=mk('sp',1,[[1,2]],0,160);Object.assign(c,{st:3,cat:ago(48)});S.o.push(c);const e=mk('tt',0,[[6,1]],1,230);Object.assign(e,{st:3,cat:ago(25),lab:1,unbox:1});S.o.push(e);
 }
-function seedAll(){seedPack();seedDone();S.day=mid();S.v=2}
-function fresh(){const m=mine();S={n:1,o:[],L,log:m?[m]:[]};seedAll()}
+function seedAll(){seedPack();seedDone();S.day=mid();S.v=3}
+function fresh(){const m=mine();S={n:1,o:[],L,log:m?[m]:[],act:[],ph:{}};seedAll()}
 const db=new Promise(r=>{setTimeout(()=>r(null),3000);try{const q=indexedDB.open('dsk-packing-demo',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
 const tabs=window.BroadcastChannel?new BroadcastChannel('dsk-packing-demo'):null;
 async function save(){const d=await db,fail=()=>{if(store){store=false;toast(t('nostore'))}};if(!d)return fail();try{const x=d.transaction('s','readwrite');x.objectStore('s').put(S,'state');x.onabort=fail;x.oncomplete=()=>tabs?.postMessage(1)}catch{fail()}}
 async function load(){const d=await db;if(!d)return null;return new Promise(r=>{try{const x=d.transaction('s').objectStore('s').get('state');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}catch{r(null)}})}
-function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.done<old){delete o.photo;delete o.shot}});S.log=S.log.filter(l=>l.in>=old)}
+function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.done<old){delete o.photo;delete o.shot;if(!(o.rat>=old))delete o.rphoto}});S.log=S.log.filter(l=>l.in>=old);S.act=S.act.filter(a=>a.at>=old);for(const k in S.ph)if(S.ph[k].at<old)delete S.ph[k]}
 
 const ses=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}};
 const loc2=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
@@ -211,8 +264,8 @@ const mine=()=>me&&S?.log.find(l=>l.id==me.id);
 const beat=()=>me&&loc2('dsk-seen-'+me.id,Date.now());
 // A page that was closed without logging out counts as logged out when it was last open.
 function closeStale(){let n=0;S.log.forEach(l=>{if(l.out||l.id==me?.id)return;const seen=+loc2('dsk-seen-'+l.id)||l.in;if(Date.now()-seen>STALE){l.out=seen;l.auto=1;loc2('dsk-seen-'+l.id,null);n++}});if(n)save()}
-function login(u){closeStale();me={u,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};S.log.push({id:me.id,u,in:Date.now()});ses('dsk-me',me.id);beat();lastAct=Date.now();
-  tab=u==ADMIN?3:0;fc=fu='all';q='';sel.clear();pick=null;pin='';span=1;more=20;save();render();scrollTo(0,0);if(!store)toast(t('nostore'))}
+function login(u){closeStale();me={u,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};S.log.push({id:me.id,u,in:Date.now()});ses('dsk-me',me.id);beat();lastAct=Date.now();reader().catch(()=>{});
+  tab=u==ADMIN?3:0;fc=fu='all';q='';pick=null;pin='';span=1;more=20;save();render();scrollTo(0,0);if(!store)toast(t('nostore'))}
 function logout(at,auto){const l=mine();if(l&&!l.out){l.out=at||Date.now();if(auto)l.auto=1}loc2('dsk-seen-'+me.id,null);ses('dsk-me',null);
   if($('dlg').open)shut();me=null;pick=null;pin='';bad=false;$('toast').hidden=true;save();render();if(auto)toast(t('idle'))}
 function digit(k){if(pick==null)return;if(k=='del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;bad=false;
@@ -237,17 +290,46 @@ function admin(){closeStale();
   <section><h2>${t('logs')}</h2>${logs.length?`<div class="scroll"><table>${th(['wname'],['lin'],['lout'],['dur',1])}${logs.map(l=>`<tr><td><b>${USERS[l.u][L]}</b></td><td>${stamp(l.in)}</td><td>${l.out?stamp(l.out)+(l.auto?` <span class="tag">${t('auto')}</span>`:''):`<span class="on">${t('on')}</span>`}</td><td class="n">${span2((l.out||now)-l.in)}</td></tr>`).join('')}</table></div>`:none}</section>
   <section><h2>${t('each')}</h2><p class="note">${t('started')}</p>${done.length?`<div class="scroll"><table>${th(['order'],['chn'],['packer'],['time'],['pcs',1],['took',1])}${done.slice(0,more).map(o=>`<tr><td>${num(o)}</td><td>${chan(o)}</td><td>${USERS[o.who][L]}</td><td>${stamp(o.done)}</td><td class="n">${sum(o.items,i=>i[1])}</td><td class="n"><b>${took(o.took)}</b></td></tr>`).join('')}</table></div>${done.length>more?`<p style="text-align:center;margin-top:14px"><button data-more>${t('more')} (${done.length-more})</button></p>`:''}`:none}</section>`}
 
+// ---- barcode reader (vendor/zxing-reader.js, works offline) ----
+let zx;
+const reader=()=>zx??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='vendor/zxing-reader.js';e.onload=()=>{ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,d)=>p.endsWith('.wasm')?new URL('vendor/zxing_reader.wasm',document.baseURI).href:d+p},fireImmediately:true}).then(()=>ok(ZXingWASM),no)};e.onerror=no;document.head.append(e)}).catch(x=>{zx=null;throw x});
+const norm=x=>x.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fit=(im,max)=>{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c};
+const turn=(c,deg)=>{if(!deg)return c;const a=deg*Math.PI/180,s=Math.ceil(Math.hypot(c.width,c.height)),n=document.createElement('canvas');n.width=n.height=s;const x=n.getContext('2d');x.fillStyle='#888';x.fillRect(0,0,s,s);x.translate(s/2,s/2);x.rotate(a);x.drawImage(c,-c.width/2,-c.height/2);return n};
+// Gives {url, codes} for a photo. codes is null when the reader itself could not start.
+async function readPhoto(im){const url=fit(im,1000).toDataURL('image/jpeg',.72);let z;try{z=await reader()}catch{return{url,codes:null}}
+  const codes=new Set();
+  // Straight first at three sizes, then turned, for a crooked photo.
+  for(const[max,deg]of[[1600,0],[3000,0],[900,0],...[10,-10,20,-20,30,-30,40,-40].map(a=>[1600,a])]){const c=turn(fit(im,max),deg),r=await z.readBarcodes(c.getContext('2d').getImageData(0,0,c.width,c.height),{tryHarder:true,maxNumberOfSymbols:20});r.forEach(x=>x.isValid!==false&&x.text&&codes.add(norm(x.text)));if(S.o.some(o=>hits(codes,o)))break}
+  return{url,codes:[...codes]}}
+const hits=(codes,o)=>[...codes].some(c=>c==norm(trk(o))||c==norm(o.no));
+// ok = only this order's barcode; bad = another order's barcode is in the picture; no = nothing useful was read
+function judge(codes,o){if(!codes)return{r:'off'};const x=S.o.find(q=>q!==o&&q.id!=o?.id&&hits(codes,q));return x?{r:'bad',x}:{r:o&&hits(codes,o)?'ok':'no'}}
+const keepPhoto=url=>{const k='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.ph[k]={d:url,at:Date.now()};return k};
+
+// ---- every change goes through act(), so it is written down and can be undone ----
+const ADMK=['lost','retq','packq','oklost','nolost','okret','noret2','okphoto','nophoto2'];
+function act(k,o,ch){const prev={...o};delete prev.fresh;Object.assign(o,ch);for(const i in o)if(o[i]===undefined)delete o[i];delete o.seed;delete o.fresh;
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),u:me.u,k,o:o.id,prev};S.act.push(a);save();return a}
+const newest=a=>!S.act.some(b=>b.o==a.o&&!b.un&&S.act.indexOf(b)>S.act.indexOf(a));
+const mayUndo=a=>!a.un&&newest(a)&&(me.u==ADMIN||a.at>=mid()&&!ADMK.includes(a.k));
+function undoAct(a){const o=S.o.find(o=>o.id==a.o);if(!o||a.un||!newest(a))return toast(t('older'));const spent=o.took;for(const i in o)delete o[i];Object.assign(o,a.prev);delete o.seed;if(o.st==0&&spent)o.spent=spent;a.un={u:me.u,at:Date.now()};save();render();toast(t('saved'))}
+const did=(a,m,o)=>{shut();render();toast(`${m} ${o.no.slice(-4)}`,mayUndo(a)?()=>undoAct(a):null)};
+const place=o=>t(['t0','t2','t2','t5','rwait','rgot','radm','rlost'][o.st]);
+
 const chan=o=>`<span class="ch" style="--c:${CH[o.ch][1]}">${CH[o.ch][0]}</span>`;
 const num=o=>`<span class="no">${o.no.slice(0,-4)}<b>${o.no.slice(-4)}</b></span>`;
 const due=o=>{const u=urg(o);return`<span class="tag ${['r','y',''][u]}">${u<2?t('u'+u):o.due==null?t('nodate'):t('by')+' '+day(o.due)}</span>`};
 const item=([p,n])=>`${roll(PR[p][2])}<span>${PR[p][L]}<small>DEMO-${String(p+1).padStart(3,'0')}</small></span><span class="q">× ${n}</span>`;
 const list=n=>S.o.filter(o=>o.st==n);
+const asks=()=>S.o.filter(o=>o.st==6||o.st==2&&o.noscan);
 
 function head(){
   document.documentElement.lang=L?'en':'th';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   const ad=me.u==ADMIN;$('title').textContent=t(ad?'atitle':'title');$('who').textContent=USERS[me.u][L];$('lang').textContent=L?'ภาษาไทย':'English';$('lang').lang=L?'th':'en';
   $('reset').textContent=t(armed?'reset2':'reset');
-  [0,1,2,3].forEach(i=>{const b=$('t'+i);b.hidden=ad?i<2:i>2;b.setAttribute('aria-selected',tab==i);b.innerHTML=`<span>${i>2?PACK.length:list(i).length}</span>${t(i>2?'workers':'t'+i)}`});
+  const n={0:list(0).length,2:list(2).length,3:PACK.length,4:list(4).length+list(6).length,5:list(3).length,6:asks().length,7:null};
+  $('tabs').innerHTML=(ad?[3,6,2,4,5,7]:[0,2,4,5,7]).map(i=>`<button role="tab" data-tab="${i}" aria-selected="${tab==i}"><span>${n[i]??'↶'}</span>${t(i==3?'workers':'t'+i)}</button>`).join('');
   const d=S.o.filter(o=>o.st&&o.done>=mid()).length,a=d+list(0).length;
   $('ptxt').textContent=`${t('prog')} ${d} / ${a}`;$('pbar').style.width=(a?d/a*100:0)+'%';time();
 }
@@ -261,31 +343,69 @@ function render(){const m=$('main');document.body.classList.toggle('locked',!me)
   else if(tab==0){
     const all=list(0),C=k=>k=='all'||k,okc=o=>fc=='all'||o.ch==fc,oku=o=>fu=='all'||urg(o)==fu;
     const chip=(g,k,h,n,on)=>`<button data-${g}="${k}" aria-pressed="${on}">${h} <span>${n}</span></button>`;
-    const sh=all.filter(o=>okc(o)&&oku(o)).sort((a,b)=>urg(a)-urg(b)||a.at-b.at);
+    const sh=all.filter(o=>okc(o)&&oku(o)).sort((a,b)=>urg(a)-urg(b)||!!b.lab-!!a.lab||a.at-b.at);
     m.innerHTML=`<div class="filters"><div class="chips">${chip('u','all',t('uall'),all.filter(okc).length,fu=='all')}${[0,1,2].map(u=>chip('u',u,t('u'+u),all.filter(o=>okc(o)&&urg(o)==u).length,fu===u)).join('')}</div>
     <div class="chips">${chip('c','all',t('all'),all.filter(oku).length,fc=='all')}${Object.keys(CH).map(k=>chip('c',k,`<span class="ch" style="--c:${CH[k][1]}">${k=='ot'?t('other'):CH[k][0]}</span>`,all.filter(o=>oku(o)&&o.ch==k).length,fc==k)).join('')}</div></div>`+
-    (sh.length?[0,1,2].map(u=>{const g=sh.filter(o=>urg(o)==u);return g.length?`<section class="u${u}"><h2><span>${t('u'+u)}</span><span>${g.length} ${t('orders')}</span></h2><div class="grid">${g.map(o=>`<button class="card ${o.fresh?'new':''}" data-open="${o.id}"><span class="row">${chan(o)}${num(o)}</span><span class="row" style="justify-content:flex-start">${o.fresh?`<span class="tag y">${t('isnew')}</span>`:''}${u==2?due(o):''}${o.cod?'<span class="tag">COD</span>':''}<span class="note">${clock(o.at)}</span></span>${o.items.map(i=>`<span class="it">${item(i)}</span>`).join('')}<span class="go">${t('start')}</span></button>`).join('')}</div></section>`:''}).join(''):`<p class="empty">${t('none')}</p>`);
-  }else if(tab==1){
-    const g=list(1).sort((a,b)=>urg(a)-urg(b)||a.done-b.done);sel=new Set([...sel].filter(i=>g.some(o=>o.id==i)));
-    m.innerHTML=g.length?`<div class="tool"><label class="all"><input type="checkbox" id="all" ${sel.size==g.length?'checked':''}>${t('selall')}</label><button class="pri" id="print" ${sel.size?'':'disabled'}>${t('print')} (${sel.size})</button></div>`+
-    g.map(o=>`<div class="lrow"><input type="checkbox" data-sel="${o.id}" aria-label="${o.no}" ${sel.has(o.id)?'checked':''}>${thumb(o)}<div>${num(o)}<div class="row" style="justify-content:flex-start">${chan(o)}${due(o)}</div></div><button data-back="${o.id}">${t('back')}</button></div>`).join(''):`<p class="empty">${t('nolab')}</p>`;
+    (sh.length?[0,1,2].map(u=>{const g=sh.filter(o=>urg(o)==u);return g.length?`<section class="u${u}"><h2><span>${t('u'+u)}</span><span>${g.length} ${t('orders')}</span></h2><div class="grid">${g.map(o=>`<button class="card ${o.fresh?'new':''}" data-open="${o.id}"><span class="row">${chan(o)}${num(o)}</span><span class="row" style="justify-content:flex-start">${o.fresh?`<span class="tag y">${t('isnew')}</span>`:''}${o.lab?`<span class="tag y">${t('half')}</span>`:''}${u==2?due(o):''}${o.cod?'<span class="tag">COD</span>':''}<span class="note">${clock(o.at)}</span></span>${o.items.map(i=>`<span class="it">${item(i)}</span>`).join('')}<span class="go">${t('start')}</span></button>`).join('')}</div></section>`:''}).join(''):`<p class="empty">${t('none')}</p>`);
+  }else if(tab==4){
+    const sec=(k,g,f)=>g.length?`<section><h2><span>${t(k)}</span><span>${g.length}</span></h2>${g.map(f).join('')}</section>`:'';
+    m.innerHTML=`<label class="big file">${t('scan')}<input data-cam="any" type="file" accept="image/*" capture="environment" aria-label="${t('scan')}"></label><p class="note" style="margin:10px 0">${t('rnote')}</p>${samples()}`+
+    (sec('rwait',list(4),o=>rrow(o,`<button class="pri" data-scan="${o.id}">${t('scan1')}</button><button class="dan" data-lost="${o.id}">${t('lost')}</button>`))+
+    sec('radm',list(6),o=>rrow(o,'',`<span class="tag y">${t(o.ask=='lost'?'alost':'aret')}</span> ${USERS[o.askby][L]}, ${when(o.askat)}`))+
+    sec('rgot',list(5).sort((a,b)=>b.rat-a.rat),o=>rrow(o,'',`${USERS[o.rby][L]}, ${when(o.rat)}`))+
+    sec('rlost',list(7),o=>rrow(o,'',`${t('k_oklost')}, ${when(o.lat)}`))||`<p class="empty">${t('noret')}</p>`);
+  }else if(tab==5){
+    const g=list(3).sort((a,b)=>b.cat-a.cat);
+    m.innerHTML=`<p class="note">${t('cnote')}</p>`+(g.map(o=>`<div class="rrow nop"><div>${num(o)}<div class="row" style="justify-content:flex-start">${chan(o)}<span>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join(', ')}</span></div><div class="note">${o.cby==null?t('byz'):USERS[o.cby][L]}, ${when(o.cat)}</div>${o.unbox?`<p class="msg ${o.shelf?'g':'w'}" style="margin-top:8px">${t(o.shelf?'shelf':'unbox')}</p>`:''}</div><div class="acts">${o.unbox&&!o.shelf?`<button class="pri" data-shelf="${o.id}">${t('shelf')}</button>`:''}${o.cby!=null||me.u==ADMIN?`<button data-restore="${o.id}">${t('restore')}</button>`:''}</div></div>`).join('')||`<p class="empty">${t('nocancel')}</p>`);
+  }else if(tab==6){
+    const b=(k,o,c)=>`<button class="${c}" data-do="${k}" data-id="${o.id}">${t(k)}</button>`;
+    m.innerHTML=asks().map(o=>o.st==2?rrow(o,b('okphoto',o,'pri')+b('nophoto2',o,''),`<span class="tag y">${t('aphoto')}</span> ${USERS[o.who][L]}, ${when(o.done)}`):
+      o.ask=='lost'?rrow(o,b('oklost',o,'pri')+b('nolost',o,''),`<span class="tag r">${t('alost')}</span> ${USERS[o.askby][L]}, ${when(o.askat)}`):
+      rrow(o,b('okret',o,'pri')+b('noret2',o,''),`<span class="tag y">${t('aret')}</span> ${USERS[o.askby][L]}, ${when(o.askat)}`)).join('')||`<p class="empty">${t('noask')}</p>`;
+  }else if(tab==7){
+    const g=S.act.map(a=>[a,S.o.find(o=>o.id==a.o)]).filter(x=>x[1]).reverse().slice(0,more+30);
+    m.innerHTML=`<p class="note">${t('hnote')}</p>`+(g.map(([a,o])=>`<div class="rrow nop"><div><b>${t('k_'+a.k)}</b> ${num(o)}<div class="note">${USERS[a.u][L]}, ${when(a.at)}${a.un?` · ${t('undone')} ${USERS[a.un.u][L]}, ${when(a.un.at)}`:''}</div></div><div class="acts">${mayUndo(a)?`<button data-undo="${a.id}">${t('undo')}</button>`:a.un?'':`<span class="note">${t(newest(a)?'hadm':'older')}</span>`}</div></div>`).join('')||`<p class="empty">${t('nodata')}</p>`)+(S.act.length>g.length&&g.length>=more+30?`<p style="text-align:center;margin-top:14px"><button data-more>${t('more')}</button></p>`:'');
   }else{
     m.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}"><p class="note">${t('keep')}</p></div><div id="hist"></div>`;hist();
   }
 }
+const when=x=>x>=mid()?clock(x):`${new Date(x).toLocaleDateString(loc(),{day:'numeric',month:'short'})} ${clock(x)}`;
+const rrow=(o,btn,sub)=>`<div class="rrow">${thumb(o)}<div>${num(o)}<div>${chan(o)} <span class="note">${o.items.map(([p,n])=>PR[p][L]+' × '+n).join(', ')}</span></div>${sub?`<div class="note">${sub}</div>`:''}</div><div class="acts">${btn}</div></div>`;
+const samples=()=>`<div class="samples"><span class="note">${t('sample')}</span>${['good','wrong','bad'].map(k=>`<button data-sample="${k}">${t('s'+k)}</button>`).join('')}</div>`;
 const thumb=o=>`<button class="ph" data-see="${o.id}" aria-label="${o.no}">${pic(o)?`<img alt="" src="${pic(o)}">`:t('nophoto')}</button>`;
-function hist(){const g=list(2).filter(o=>o.no.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.done-a.done);
-  $('hist').innerHTML=g.map(o=>`<div class="lrow d" style="grid-template-columns:${innerWidth>600?'84px 1fr auto':''}">${thumb(o)}<div>${num(o)}<div>${chan(o)}</div></div><div>${USERS[o.who][L]}, ${day(o.done)} ${clock(o.done)}</div></div>`).join('')||`<p class="empty">${t('nofound')}</p>`}
+function hist(){const g=S.o.filter(o=>o.st==2||q.trim()&&o.done&&o.st>2).filter(o=>o.no.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.done-a.done);
+  $('hist').innerHTML=g.map(o=>`<div class="lrow d" style="grid-template-columns:${innerWidth>600?'84px 1fr auto':''}">${thumb(o)}<div>${num(o)}<div>${chan(o)} ${o.st==2?o.noscan?`<span class="tag y">${t('aphoto')}</span>`:'':`<span class="tag">${place(o)}</span>`}</div></div><div>${USERS[o.who][L]}, ${day(o.done)} ${clock(o.done)}</div></div>`).join('')||`<p class="empty">${t('nofound')}</p>`}
 
 function show(h,v=''){view=v;$('dlg').innerHTML=`<div class="in">${h}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
-function sheet(){const o=cur.o,multi=o.items.length>1,ready=!multi||cur.tk.size==o.items.length;
-  const top=`<div class="row"><div class="row">${chan(o)}${due(o)}${o.cod?'<span class="tag">COD</span>':''}</div><button data-x>${t('close')}</button></div>${num(o)}`;
-  if(cur.photo)return show(`${top}<h2>${t('check')}</h2><img class="shot" alt="" src="${cur.photo}"><div class="two"><button class="big" data-retake>${t('retake')}</button><button class="big pri" data-ok>${t('ok')}</button></div>`,'sheet');
-  show(`${top}<h2>${t(multi?'ticks':'one')}</h2>${o.items.map((i,k)=>multi?`<button class="tick" data-tk="${k}" aria-pressed="${cur.tk.has(k)}">${item(i)}<i>${TICK}</i></button>`:`<div class="it">${item(i)}</div>`).join('')}
-  <label class="big file ${ready?'':'dis'}">${t(ready?'take':'tickfirst')}<input id="cam" type="file" accept="image/*" capture="environment" aria-label="${t('take')}" ${ready?'':'disabled'}></label>
-  <button data-sample ${ready?'':'disabled'}>${t('sample')}</button>`,'sheet')}
-function labels(ids){cur={ids};show(`<div class="row"><h2>${t('preview')} (${ids.length})</h2><button data-x>${t('close')}</button></div><div class="labels">${ids.map(i=>S.o.find(o=>o.id==i)).map(o=>`<div class="lab"><b>${CH[o.ch][0]}${o.cod?' · COD':''}</b><div class="code"></div><span>${o.no}</span><span>${t('to')}: ส****ย ก****</span><span>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</span><b style="font-size:14px">${t('samplel')}</b></div>`).join('')}</div><p class="note">${t('pnote')}</p><button class="big pri" data-printed>${t('printed')}</button>`,'labels')}
-function see(o){cur={o};show(`<div class="row"><h2>${t('order')} ${o.no.slice(-4)}</h2><button data-x>${t('close')}</button></div>${pic(o)?`<img class="shot" alt="" src="${pic(o)}">`:`<p class="empty">${t('nophoto')}</p>`}<dl><dt>${t('order')}</dt><dd>${o.no}</dd><dt>${t('items')}</dt><dd>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</dd><dt>${t('packer')}</dt><dd>${USERS[o.who][L]}</dd><dt>${t('took')}</dt><dd>${took(o.took)}</dd><dt>${t('time')}</dt><dd>${day(o.done)} ${clock(o.done)}</dd>${pic(o)?`<dt>${t('del')}</dt><dd>${day(o.done+KEEP*DAY)}</dd>`:''}</dl>${o.st==2?`<button data-relabel>${t('relabel')}</button>`:''}`,'see')}
+const camBtn=(txt,k,on=true)=>`<label class="big file ${on?'':'dis'}">${txt}<input data-cam="${k}" type="file" accept="image/*" capture="environment" aria-label="${txt}" ${on?'':'disabled'}></label>`;
+const verdict=(o,ph)=>{if(!ph.codes&&ph.wait)return`<p class="msg" role="status">${t('reading')}</p>`;const j=judge(ph.codes,o);
+  return j.r=='ok'?`<p class="msg g" role="status">✓ ${t('mok')}</p>`:j.r=='bad'?`<p class="msg b" role="alert">✕ ${t('mbad')} ${j.x.no.slice(-4)}<small>${t('mbad2')}</small></p>`:`<p class="msg w" role="alert">${t(j.r=='off'?'noreader':'mno')}<small>${j.r=='off'?'':t('mno2')}</small></p>`};
+const labelCard=o=>`<div class="labels"><div class="lab"><b>${CH[o.ch][0]}${o.cod?' · COD':''}</b>${barSvg(trk(o))}<b style="text-align:center">${trk(o)}</b><span>${o.no}</span><span>${t('to')}: ส****ย ก****</span><span>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</span><b style="font-size:14px">${t('samplel')}</b></div></div>`;
+// Print only works on the real page, not inside a preview frame.
+const printBtn=()=>self===top?`<button data-print>${t('doprint')}</button>`:'';
+// One order at a time: items, label, photo, confirm. A half-done order opens again where it stopped.
+function sheet(){const o=cur.o,multi=o.items.length>1,ready=!multi||cur.tk.size==o.items.length,at=cur.photo?3:cur.lab?1:o.lab?2:0;
+  const top=`<div class="row"><div class="row">${chan(o)}${due(o)}${o.cod?'<span class="tag">COD</span>':''}</div><button data-x>${t('close')}</button></div>${num(o)}<ol class="steps">${[1,2,3,4].map((k,i)=>`<li class="${i<at?'ok':i==at?'now':''}">${t('s'+k)}</li>`).join('')}</ol>`;
+  const items=o.items.map(i=>`<div class="it">${item(i)}</div>`).join(''),cancel=`<button class="dan" data-cancel="${o.id}">${t('iscancel')}</button>`;
+  if(at==3){const p=cur.photo,r=p.wait?'':judge(p.codes,o).r;
+    return show(`${top}<h2>${t('check')}</h2>${verdict(o,p)}<img class="shot" alt="" src="${p.url}">${items}${r=='ok'?`<div class="two"><button class="big" data-retake>${t('retake')}</button><button class="big pri" data-ok>${t('yes')} ${o.no.slice(-4)}</button></div>`:`<button class="big ${r?'pri':''}" data-retake>${t('retake')}</button>${r=='no'||r=='off'?`<button data-askphoto>${t('askphoto')}</button>`:''}`}`,'sheet')}
+  if(at==1)return show(`${top}<h2>${t('stick')}</h2>${o.lab?`<p class="msg w">${t('dup')}</p>`:''}${labelCard(o)}${printBtn()}<p class="note">${t('pnote')}</p><button class="big pri" data-stuck>${t('stuck')}</button>`,'sheet');
+  if(at==2)return show(`${top}<h2>${t('take')}</h2>${items}${camBtn(t('take'),'pack')}${samples()}<div class="acts"><button data-relab>${t('again')}</button>${cancel}</div>`,'sheet');
+  show(`${top}<h2>${t(multi?'ticks':'one')}</h2>${multi?o.items.map((i,k)=>`<button class="tick" data-tk="${k}" aria-pressed="${cur.tk.has(k)}">${item(i)}<i>${TICK}</i></button>`).join(''):items}
+  <button class="big pri" data-tolabel ${ready?'':'disabled'}>${t(ready?'tolabel':'tickfirst')}</button>${cancel}`,'sheet')}
+// Returns: cur.o is the order the worker picked, or null when any parcel may be scanned.
+function scanView(){const o=cur.o,p=cur.photo,x=`<div class="row"><h2>${t('scan1')}</h2><button data-x>${t('close')}</button></div>${o?num(o):''}`;
+  if(!p)return show(`${x}<p class="note">${t('rnote')}</p>${camBtn(t('scan1'),'one')}${samples()}`,'scan');
+  const redo=(c='pri')=>`<label class="big file" style="${c?'':'background:var(--soft);color:var(--ink)'}">${t('retake')}<input data-cam="${o?'one':'any'}" type="file" accept="image/*" capture="environment" aria-label="${t('retake')}"></label>`;
+  const shot=`<img class="shot" alt="" src="${p.url}">`;
+  if(p.wait)return show(`${x}<p class="msg" role="status">${t('reading')}</p>${shot}`,'scan');
+  const all=p.codes?S.o.filter(q=>hits(p.codes,q)):[],hit=o?judge(p.codes,o).r=='ok'?o:null:all.length==1?all[0]:null;
+  if(!hit)return show(`${x}${o?verdict(o,p):`<p class="msg b" role="alert">${t(p.codes?'unk':'noreader')}<small>${t('mno2')}</small></p>`}${shot}${redo()}${o&&['no','off'].includes(judge(p.codes,o).r)?`<button data-askret>${t('askret')}</button>`:''}`,'scan');
+  const no=hit.st==5?'already':hit.st==2||hit.st==4||hit.st==6||hit.st==7?'':'notsent';cur.hit=hit;
+  show(`${x}<p class="msg ${no?'b':'g'}" role="status">${no?t(no):'✓ '+t('found')} ${hit.no.slice(-4)}</p>${shot}${hit.items.map(i=>`<div class="it">${item(i)}</div>`).join('')}${pic(hit)?`<p class="note">${t('packpic')}</p><img class="shot" alt="" src="${pic(hit)}">`:''}<div class="two">${redo('')}${no?'':`<button class="big pri" data-okret>${t('yret')}</button>`}</div>`,'scan')}
+function ask(h,sub,yes,fn,o){const back=cur&&view!='ask'&&$('dlg').open?[cur,view]:null;cur={o,yes:fn,back};show(`<h2>${h}</h2>${o?num(o):''}${sub?`<p>${sub}</p>`:''}<div class="two"><button class="big" data-no>${t('no')}</button><button class="big pri" data-yes>${yes}</button></div>`,'ask')}
+function see(o){cur={o};const f=(d,k,c='')=>`<button class="${c}" data-${d}="${o.id}">${t(k)}</button>`;
+  show(`<div class="row"><h2>${t('order')} ${o.no.slice(-4)}</h2><button data-x>${t('close')}</button></div>${pic(o)?`<img class="shot" alt="" src="${pic(o)}">`:`<p class="empty">${t('nophoto')}</p>`}${ph(o.rphoto)?`<p class="note">${t('retpic')}</p><img class="shot" alt="" src="${ph(o.rphoto)}">`:''}<dl><dt>${t('status')}</dt><dd>${place(o)}</dd><dt>${t('order')}</dt><dd>${o.no}</dd><dt>${t('items')}</dt><dd>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</dd><dt>${t('packer')}</dt><dd>${USERS[o.who][L]}</dd><dt>${t('took')}</dt><dd>${took(o.took)}</dd><dt>${t('time')}</dt><dd>${day(o.done)} ${clock(o.done)}</dd>${pic(o)?`<dt>${t('del')}</dt><dd>${day(o.done+KEEP*DAY)}</dd>`:''}</dl>${o.st==2?`<h3>${t('fix')}</h3><div class="acts">${f('rephoto','rephoto')}${f('repack','repack')}${f('coming','coming')}${f('lost','lost','dan')}${f('cancel','iscancel','dan')}${f('relabel','relabel')}</div>`:''}`,'see')}
 const shut=()=>$('dlg').close();
 let undo=null;
 function toast(m,u){if(!me&&m!=t('idle'))return;clearTimeout(tt);undo=u;$('toast').innerHTML=`<span>${m}</span>${u?`<button id="undo">${t('undo')}</button>`:''}`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
@@ -293,11 +413,21 @@ function arrive(k){
   S.o.forEach(o=>delete o.fresh);const R=n=>Math.random()*n|0;
   for(let i=0;i<k;i++){const ch=['tt','sp','lz'][R(3)],a=R(8),it=[[a,1+R(4)]];if(R(3)==0)it.push([(a+3)%8,1+R(3)]);S.o.push(mk(ch,[0,1,2][R(3)],it,R(3)==0,0,{fresh:1}))}
   S.upd=Date.now();left=EVERY;purge();save();render();toast(k?`${t('newo')}: ${k}`:t('nonew'))}
-function unpack(o){o.st=0;delete o.photo;delete o.shot;delete o.done;delete o.who;if(o.took)o.spent=o.took;delete o.took;save();render()}
+async function gotPhoto(im,k){
+  if(k=='any'){cur={o:null};view='scan'}
+  const c=cur,draw=()=>{if(cur==c&&(k=='any'||$('dlg').open)&&(view=='sheet'||view=='scan'))view=='sheet'?sheet():scanView()};
+  const p=c.photo={url:fit(im,1000).toDataURL('image/jpeg',.72),wait:1};draw();
+  try{Object.assign(p,await readPhoto(im))}catch{p.codes=null}p.wait=0;if(c.photo==p)draw()}
+function sampleFor(kind){const o=cur?.o||list(4)[0]||list(2)[0];if(!o)return null;return kind=='wrong'?sampleShot(S.o.find(x=>x.id!=o.id&&x.st==(cur?.o?o.st:0))||S.o.find(x=>x.id!=o.id),2):sampleShot(o,2,kind=='bad')}
+function finish(noscan){const o=cur.o,k=keepPhoto(cur.photo.url),a=act(noscan?'packq':'pack',o,{st:2,photo:k,shot:undefined,noscan:noscan?1:undefined,who:me.u,done:Date.now(),took:(o.spent||0)+Date.now()-cur.t0,spent:undefined});did(a,t('packed'),o)}
+const clear={photo:undefined,shot:undefined,done:undefined,who:undefined,noscan:undefined};
+const back=(k,o,redo)=>act(k,o,{st:0,...clear,spent:o.took,took:undefined,lab:redo?o.lab||1:undefined});
+const DO={okphoto:o=>act('okphoto',o,{noscan:undefined}),nophoto2:o=>back('nophoto2',o,1),oklost:o=>act('oklost',o,{st:7,lat:Date.now(),ask:undefined}),nolost:o=>act('nolost',o,{st:4,ask:undefined}),
+  okret:o=>act('okret',o,{st:5,rat:Date.now(),rby:o.askby,ask:undefined}),noret2:o=>act('noret2',o,{st:4,ask:undefined,rphoto:undefined})};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,input');if(!b)return;const d=b.dataset,f=i=>S.o.find(o=>o.id==i);
-  if(b.id[0]=='t'&&b.role=='tab'||/^t[0-3]$/.test(b.id)){tab=+b.id[1];render()}
+  if(d.tab){tab=+d.tab;more=20;render();document.querySelector(`[data-tab="${tab}"]`)?.focus({preventScroll:true})}
   else if(b.id=='lang'){L=1-L;S.L=L;save();render()}
   else if('lang'in d){L=1-L;S.L=L;save();render()}
   else if(d.user){pick=+d.user;pin='';bad=false;render()}
@@ -309,41 +439,54 @@ document.addEventListener('click',e=>{
   else if('more'in d){more+=50;render()}
   else if(b.id=='ref')arrive(Math.random()*3|0);
   else if(b.id=='sim'){if(me.u!=ADMIN)tab=0;fc=fu='all';arrive(1)}
-  else if(b.id=='reset'){if(armed){armed=0;fresh();S.upd=Date.now();left=EVERY;tab=me.u==ADMIN?3:0;fc=fu='all';q='';sel.clear();$('toast').hidden=true;save();render()}else{armed=1;head();setTimeout(()=>{armed=0;head()},4000)}}
+  else if(b.id=='reset'){if(armed){armed=0;fresh();S.upd=Date.now();left=EVERY;tab=me.u==ADMIN?3:0;fc=fu='all';q='';$('toast').hidden=true;save();render()}else{armed=1;head();setTimeout(()=>{armed=0;head()},4000)}}
   else if(b.id=='undo'){$('toast').hidden=true;undo?.()}
-  else if(b.id=='all'){const g=list(1);sel=new Set(b.checked?g.map(o=>o.id):[]);render();$('all').focus()}
-  else if(b.id=='print')labels([...sel]);
   else if(d.u!=null){fu=d.u=='all'?'all':+d.u;render()}
   else if(d.c){fc=d.c;render()}
   else if(d.open){cur={o:f(d.open),tk:new Set(),t0:Date.now()};delete cur.o.fresh;sheet()}
-  else if(d.sel){const i=+d.sel;sel.has(i)?sel.delete(i):sel.add(i);render();document.querySelector(`[data-sel="${i}"]`)?.focus()}
-  else if(d.back)unpack(f(d.back));
   else if(d.see)see(f(d.see));
   else if('x'in d)shut();
   else if(d.tk!=null){const k=+d.tk;cur.tk.has(k)?cur.tk.delete(k):cur.tk.add(k);sheet();document.querySelector(`[data-tk="${k}"]`)?.focus()}
-  else if('sample'in d){cur.photo=sampleShot(PR[cur.o.items[0][0]][2],cur.o.no);sheet()}
+  else if(d.sample){const c=sampleFor(d.sample);if(c)gotPhoto(c,view=='sheet'?'pack':view=='scan'&&$('dlg').open?'one':'any')}
+  else if('tolabel'in d||'relab'in d){cur.lab=1;sheet()}
+  else if('print'in d)print();
+  else if('stuck'in d){if(!cur.o.lab)act('label',cur.o,{lab:Date.now()});cur.lab=0;sheet()}
   else if('retake'in d){cur.photo=null;sheet()}
-  else if('ok'in d){const o=cur.o;Object.assign(o,{st:1,photo:cur.photo,who:me.u,done:Date.now(),took:(o.spent||0)+Date.now()-cur.t0});delete o.spent;delete o.seed;sel.add(o.id);save();shut();render();toast(`${t('packed')} ${o.no.slice(-4)}`,()=>{if(o.st==1)unpack(o)})}
-  else if('relabel'in d)labels([cur.o.id]);
-  else if('printed'in d){const g=cur.ids.map(f).filter(o=>o.st==1);g.forEach(o=>{o.st=2;sel.delete(o.id)});save();shut();render();if(g.length)toast(`${t('t2')}: ${g.length}`,()=>{g.forEach(o=>{o.st=1;sel.add(o.id)});save();render()})}
+  else if('ok'in d){if(judge(cur.photo.codes,cur.o).r=='ok')finish()}
+  else if('askphoto'in d)finish(1);
+  else if('no'in d){const k=cur.back;if(k){[cur,view]=k;view=='sheet'?sheet():see(cur.o)}else shut()}
+  else if('yes'in d)cur.yes();
+  else if(d.cancel){const o=f(d.cancel);ask(t('qcancel'),'',t('ycancel'),()=>did(act('cancel',o,{st:3,cat:Date.now(),cby:me.u,shelf:undefined,unbox:o.lab?1:undefined}),t('t5'),o),o)}
+  else if(d.restore){const o=f(d.restore),p=o.done?2:0;did(act('restore',o,{st:p,cat:undefined,cby:undefined,unbox:undefined,shelf:undefined,...(o.shelf&&{st:0,...clear,lab:undefined,took:undefined})}),t('k_restore'),o)}
+  else if(d.shelf){const o=f(d.shelf);did(act('shelf',o,{shelf:Date.now()}),t('shelf'),o)}
+  else if(d.rephoto){const o=f(d.rephoto);did(back('rephoto',o,1),t('k_rephoto'),o)}
+  else if(d.repack){const o=f(d.repack);did(back('repack',o),t('k_repack'),o)}
+  else if(d.coming){const o=f(d.coming);did(act('coming',o,{st:4,noscan:undefined}),t('k_coming'),o)}
+  else if(d.lost){const o=f(d.lost);ask(t('qlost'),t('qlost2'),t('ylost'),()=>did(act('lost',o,{st:6,ask:'lost',askby:me.u,askat:Date.now()}),t('k_lost'),o),o)}
+  else if(d.scan){cur={o:f(d.scan)};scanView()}
+  else if('okret'in d){const o=cur.hit;did(act('ret',o,{st:5,rphoto:keepPhoto(cur.photo.url),rat:Date.now(),rby:me.u,ask:undefined}),t('rgot'),o)}
+  else if('askret'in d){const o=cur.o;did(act('retq',o,{st:6,ask:'ret',askby:me.u,askat:Date.now(),rphoto:keepPhoto(cur.photo.url)}),t('k_retq'),o)}
+  else if(d.do){if(me.u!=ADMIN)return;const o=f(d.id);did(DO[d.do](o),t('k_'+d.do),o)}
+  else if(d.undo){const a=S.act.find(a=>a.id==d.undo),o=f(a.o);ask(t('qundo'),`<b>${t('k_'+a.k)}</b><br>${t('goes')}: ${place(a.prev)}`,t('yundo'),()=>{shut();undoAct(a)},o)}
+  else if(d.relabel){const o=f(d.relabel);cur={o};show(`<div class="row"><h2>${t('relabel')}</h2><button data-x>${t('close')}</button></div><p class="msg w">${t('dup')}</p>${labelCard(o)}${printBtn()}`,'label')}
 });
 document.addEventListener('keydown',e=>{if(me||pick==null||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key))digit(e.key);else if(e.key=='Backspace')digit('del')});
 ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{lastAct=Date.now()},true));
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;hist()}});
-document.addEventListener('change',async e=>{if(e.target.id!='cam')return;const f=e.target.files[0],me=cur;if(!f)return;const u=URL.createObjectURL(f);
-  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);me.photo=c.toDataURL('image/jpeg',.72);if(cur==me&&$('dlg').open)sheet()}
-  catch{show(`<h2>${t('badimg')}</h2><button class="big pri" data-again>${t('retake')}</button>`);document.querySelector('[data-again]').onclick=sheet}
+document.addEventListener('change',async e=>{const k=e.target.dataset?.cam,f=e.target.files?.[0],c=cur;if(!k||!f)return;const u=URL.createObjectURL(f);
+  try{const im=new Image();im.src=u;await im.decode();if(k=='any'||cur==c)await gotPhoto(im,k)}
+  catch{const h=$('dlg').open&&$('dlg').querySelector('.in');h?h.insertAdjacentHTML('afterbegin',`<p class="msg b" role="alert">${t('badimg')}</p>`):toast(t('badimg'))}
   finally{URL.revokeObjectURL(u)}});
 $('dlg').addEventListener('close',()=>{if(view=='sheet'&&cur?.t0&&!cur.o.st){cur.o.spent=(cur.o.spent||0)+Date.now()-cur.t0;save()}cur=null;$('dlg').innerHTML='';render()});
 if(tabs)tabs.onmessage=async()=>{
-  const n=await load();if(!n?.o)return;S=n;S.log??=[];if(me&&mine()?.out)return logout();
-  if(cur?.o){const o=S.o.find(o=>o.id==cur.o.id);if(!o||view=='sheet'&&o.st){shut();toast(t('taken'))}else cur.o=o}
+  const n=await load();if(!n?.o)return;S=n;S.log??=[];S.act??=[];S.ph??={};if(me&&mine()?.out)return logout();
+  if(cur?.o){const o=S.o.find(o=>o.id==cur.o.id);if(!o||view=='sheet'&&o.st||view=='ask'||view=='scan'&&![2,4,6].includes(o.st)){shut();toast(t('taken'))}else cur.o=o}
   render()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('online',time);addEventListener('offline',time);
 (async()=>{
   const old=await load();
-  if(old?.o){S=old;L=S.L|0;S.log??=[];if(S.day!=mid()||S.v!=2){S.o=S.o.filter(o=>!o.seed);S.log=S.log.filter(l=>!l.seed);seedAll()}purge()}else fresh();
+  if(old?.o){S=old;L=S.L|0;S.log??=[];S.act??=[];S.ph??={};S.o.forEach(o=>{if(o.st==1){o.st=2;o.lab=1}});if(S.day!=mid()||S.v!=3){S.o=S.o.filter(o=>!o.seed);S.log=S.log.filter(l=>!l.seed);seedAll()}purge()}else fresh();
   const id=ses('dsk-me'),l=S.log.find(x=>x.id==id&&!x.out);if(l&&Date.now()-(+loc2('dsk-seen-'+id)||l.in)<IDLE){me={u:l.u,id};tab=me.u==ADMIN?3:0}
   S.upd=Date.now();closeStale();save();beat();render();
   setInterval(()=>{if(me){if(mine()?.out)return logout();if(Date.now()-lastAct>IDLE)return logout(lastAct,1);beat()}if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(list(0).length<MAXQ?1+Math.random()*2|0:0)}time()},1000);

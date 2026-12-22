@@ -4,7 +4,7 @@ const SLOW = 4000;
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'logo.png'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'logo.png', 'vendor/zxing-reader.js', 'vendor/zxing_reader.wasm'])));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
