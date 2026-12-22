@@ -20,6 +20,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .wrap{max-width:1240px;margin:auto;padding-inline:20px}
 header{background:var(--blue);color:#fff;padding-top:16px}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.logo{width:auto;height:64px;background:#fff;border-radius:12px;padding:5px 9px;flex:none}
 h1{font-size:30px;line-height:1.15;font-weight:700;margin-right:auto}
 header button{background:#ffffff24;color:#fff}
 .live{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:12px}
@@ -88,10 +89,10 @@ dialog::backdrop{background:#080a24c0}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#11132b;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5}
 #toast button{background:var(--yel);color:#11132b;min-height:44px}
-@media(max-width:600px){.wrap{padding-inline:16px}h1{font-size:25px;flex-basis:100%}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
+@media(max-width:600px){.wrap{padding-inline:16px}.logo{height:52px}h1{font-size:25px;flex:1 1 calc(100% - 130px)}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
 </style></head><body>
 <header id="head"><div class="wrap">
-<div class="top"><h1 data-t="title"></h1><button id="who"></button><button id="lang"></button></div>
+<div class="top"><img class="logo" src="logo.png" alt="DSK" width="356" height="186"><h1 data-t="title"></h1><button id="who"></button><button id="lang"></button></div>
 <div class="live"><span role="status"><i class="dot"></i><b id="upd"></b></span><span id="next"></span><button id="ref" data-t="refresh"></button><div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div></div>
 <div class="tabs" role="tablist"><button role="tab" id="t0"></button><button role="tab" id="t1"></button><button role="tab" id="t2"></button></div>
 </div></header>
