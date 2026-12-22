@@ -321,14 +321,30 @@ let zx;
 const reader=()=>zx??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='vendor/zxing-reader.js';e.onload=()=>{ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,d)=>p.endsWith('.wasm')?new URL('vendor/zxing_reader.wasm',document.baseURI).href:d+p},fireImmediately:true}).then(()=>ok(ZXingWASM),no)};e.onerror=no;document.head.append(e)}).catch(x=>{zx=null;throw x});
 const norm=x=>x.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const fit=(im,max)=>{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c};
+// Cuts out a part [x,y,w,h] of a picture (all of it by default) and makes its long side about size px, enlarging up to 3 times.
+const part2=(im,size,[x,y,w,h]=[0,0,1,1])=>{const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,k=Math.min(3,size/Math.max(W*w,H*h)),c=document.createElement('canvas');c.width=Math.round(W*w*k);c.height=Math.round(H*h*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,W*x,H*y,W*w,H*h,0,0,c.width,c.height);return c};
+// How far a crooked barcode is turned: its bars make most of the edges in the picture, so count the directions of the edges.
+function tilts(im){const c=fit(im,1000),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,n=Array(90).fill(0),E=[];let G=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)G[i]=d[i*4]+d[i*4+1]*2+d[i*4+2];
+  // A light blur first: on very sharp edges the direction snaps to straight or diagonal.
+  for(const s of[1,w,1,w]){const o=G.slice();for(let i=w;i<w*(h-1);i++)o[i]=(G[i-s]+2*G[i]+G[i+s])/4;G=o}
+  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const i=y*w+x,a=2*(G[i+1]-G[i-1])+G[i+1-w]-G[i-1-w]+G[i+1+w]-G[i-1+w],b=2*(G[i+w]-G[i-w])+G[i+w-1]-G[i-w-1]+G[i+w+1]-G[i-w+1],m=Math.hypot(a,b);if(m>120)E.push([m,((Math.round(Math.atan2(b,a)*180/Math.PI)%90)+90)%90])}
+  const lim=E.reduce((q,e)=>Math.max(q,e[0]),0)*.35;E.forEach(([m,a])=>{if(m>lim)n[a]+=m});
+  const v=n.map((_,i)=>[-2,-1,0,1,2].reduce((q,k)=>q+n[(i+k+90)%90],0)),top=x=>v.reduce((b,y,i)=>{const e=Math.abs(i-x);return x!=null&&Math.min(e,90-e)<8?b:b<0||y>v[b]?i:b},-1),p=top(),q=top(p);
+  return[p,q].map(a=>a>45?90-a:-a)}
+// Averages a straightened picture along the bars, which removes noise and blur patterns between them.
+const smear=(c,h)=>{const q=document.createElement('canvas');q.width=c.width;q.height=c.height;const x=q.getContext('2d');for(let k=0;k<8;k++){x.globalAlpha=1/(k+1);x.drawImage(c,0,(k-3.5)*h/7)}return q};
 const turn=(c,deg)=>{if(!deg)return c;const a=deg*Math.PI/180,s=Math.ceil(Math.hypot(c.width,c.height)),n=document.createElement('canvas');n.width=n.height=s;const x=n.getContext('2d');x.fillStyle='#888';x.fillRect(0,0,s,s);x.translate(s/2,s/2);x.rotate(a);x.drawImage(c,-c.width/2,-c.height/2);return n};
 // Gives {url, codes} for a photo. codes is null when the reader itself could not start.
 async function readPhoto(im){const url=fit(im,1000).toDataURL('image/jpeg',.72);let z;try{z=await reader()}catch{return{url,codes:null}}
   const codes=new Set();
-  // Straight first at three sizes, then turned, for a crooked photo.
-  for(const[max,deg]of[[1600,0],[3000,0],[900,0],...[10,-10,20,-20,30,-30,40,-40].map(a=>[1600,a])]){const c=turn(fit(im,max),deg),r=await z.readBarcodes(c.getContext('2d').getImageData(0,0,c.width,c.height),{tryHarder:true,maxNumberOfSymbols:20});r.forEach(x=>x.isValid!==false&&x.text&&codes.add(norm(x.text)));if(S.o.some(o=>hits(codes,o)))break}
+  // Small or soft barcodes only read when the picture is enlarged, so try several sizes, then parts of the picture, then turned.
+  const seen=async c=>{const r=await z.readBarcodes(c.getContext('2d').getImageData(0,0,c.width,c.height),{tryHarder:true,maxNumberOfSymbols:20});r.forEach(x=>x.isValid!==false&&x.text&&codes.add(norm(x.text)));return S.o.some(o=>hits(codes,o))};
+  const tl=tilts(im),half=[[.25,.25],[0,0],[.5,0],[0,.5],[.5,.5]].map(x=>[...x,.5,.5]),
+    plan=[[1600],[2400],[3200],[1000],[1800,0,half[0]],[1800,tl[0]],[1200,tl[0]],...[0,1.5,-1.5,3,-3].flatMap(o=>[[1300,tl[0]+o,,1],[1700,tl[0]+o,,1],[2200,tl[0]+o,,1]]),...half.flatMap(h=>[[1800,0,h],[1800,tl[0],h,1]]),[1800,tl[1]],[1300,tl[1],,1],[1700,tl[1],,1],...[10,-10,20,-20,30,-30,40,-40].map(a=>[1800,a])];
+  const T0=Date.now();for(const[size,deg,part,soft]of plan){const c=turn(part2(im,size,part),deg);if(await seen(soft?smear(c,size/85):c))break;if(Date.now()-T0>9e3)break;await new Promise(r=>setTimeout(r))}
   return{url,codes:[...codes]}}
-async function readFrame(c,deg){const z=await reader(),q=turn(fit(c,1280),deg),r=await z.readBarcodes(q.getContext('2d').getImageData(0,0,q.width,q.height),{tryHarder:true,maxNumberOfSymbols:10});return r.filter(x=>x.isValid!==false&&x.text).map(x=>norm(x.text))}
+async function readFrame(c,n){const near=n%2,deg=n%4<2?0:tilts(c)[n%8<6?0:1],z=await reader(),q=turn(near?part2(c,1700,[.1,.18,.8,.64]):part2(c,1700),deg),r=await z.readBarcodes(q.getContext('2d').getImageData(0,0,q.width,q.height),{tryHarder:true,maxNumberOfSymbols:10});return r.filter(x=>x.isValid!==false&&x.text).map(x=>norm(x.text))}
 const hits=(codes,o)=>[...codes].some(c=>c==norm(trk(o))||c==norm(o.no));
 // ok = only this order's barcode; bad = another order's barcode is in the picture; no = nothing useful was read
 function judge(codes,o){if(!codes)return{r:'off'};const x=S.o.find(q=>q!==o&&q.id!=o?.id&&hits(codes,q));return x?{r:'bad',x}:{r:o&&hits(codes,o)?'ok':'no'}}
@@ -424,9 +440,9 @@ async function liveCam(k){if(k=='any'){cur={o:null};view='scan'}
   catch{if(cam==me2)hint(t('camno'),'b');return}
   const vid=$('vid');vid.srcObject=me2.st;try{await vid.play()}catch{}if(cam!=me2)return;
   hint(t(auto?'aim':k=='pack'?'aimpack':k=='box'?'boxh':'condpic'));const sb=document.querySelector('[data-shoot]');if(sb)sb.disabled=false;
-  if(plain)return;const T0=Date.now(),D=[0,-10,10,0,-20,20,0,-30,30,0,-40,40];let n=0;
+  if(plain)return;const T0=Date.now();let n=0;
   const loop=async()=>{if(cam!=me2)return;const fr=grab();let codes=[];
-    if(fr)try{codes=await readFrame(fr,D[n++%12])}catch{hint(t('noreader'),'b');return}
+    if(fr)try{codes=await readFrame(fr,n++)}catch{hint(t('noreader'),'b');return}
     if(cam!=me2)return;const hit=S.o.find(o=>hits(codes,o));
     if(auto&&hit)return gotPhoto(fr,k,codes);
     if(k=='pack'){if(hit)me2.at=Date.now();const j=judge(codes,c.o);if(j.r=='ok')hint(t('seen'),'g');else if(j.r=='bad')hint(`${t('seenbad')} ${j.x.no.slice(-4)}`,'b');else if(Date.now()-(me2.at||0)>1500)hint(t('aimpack'))}

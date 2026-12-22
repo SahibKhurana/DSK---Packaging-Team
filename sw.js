@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const saved = () => caches.match(e.request, { ignoreSearch: true });
-  const online = fetch(e.request).then(async r => {
+  const online = fetch(e.request, { cache: 'no-cache' }).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(url.origin + url.pathname, r.clone());
     return r;
   });
