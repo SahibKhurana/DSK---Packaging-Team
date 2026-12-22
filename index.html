@@ -28,7 +28,7 @@ header button{background:#ffffff24;color:#fff}
 .off .dot{background:var(--yel)}
 .prog{flex:1 1 240px;display:flex;gap:12px;align-items:center;justify-content:flex-end}
 #ptxt{white-space:nowrap;flex:none}.bar{flex:0 1 220px;height:12px;border-radius:9px;background:#ffffff3d;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .tabs button{border-radius:14px 14px 0 0;padding:10px 8px;font-size:18px;line-height:1.25}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs span{display:block;font-size:28px;font-weight:700;line-height:1.1}
@@ -81,20 +81,36 @@ dialog::backdrop{background:#080a24c0}
 .file.dis{opacity:.45}.file.dis input{pointer-events:none}
 .two{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .shot{width:100%;max-height:42vh;object-fit:contain;border-radius:14px;background:#11132b;display:block}
-.names{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.names button{font-size:22px;min-height:72px}
-.names [aria-pressed=true]{background:var(--blue);color:#fff}
+.locked header,.locked .demo{display:none}
+.login{max-width:520px;margin:4vh auto 0;display:grid;gap:18px;justify-items:center;text-align:center}
+.login h2{font-size:28px;line-height:1.2}.login .logo{height:96px}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.names button{font-size:24px;min-height:96px}
+.names .adm{grid-column:1/-1;background:var(--ink);color:var(--bg);min-height:68px;font-size:20px}
+.dots{display:flex;gap:16px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--link)}.dots i.f{background:var(--link)}
+.err{min-height:1.5em;color:var(--redtxt);font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(330px,100%)}.pad button{font-size:28px;min-height:72px;padding:0}.pad .sm{font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;color:var(--mute);font-size:15px;line-height:1.35}
+.tile b{display:block;color:var(--ink);font-size:30px;line-height:1.2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font-size:14px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;white-space:nowrap}
+td{padding:11px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.hb{display:flex;align-items:center;gap:10px;min-width:170px}.hb i{height:14px;border-radius:0 4px 4px 0;background:var(--link);flex:none}
+.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#189a55;margin-right:7px}
 .labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .lab{background:#fff;color:#000;border:2px solid #000;padding:12px;font-size:14px;display:grid;gap:6px}
 .lab b{font-size:18px}.code{height:52px;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 5px,#000 5px 9px,#fff 9px 11px,#000 11px 12px,#fff 12px 16px)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#11132b;color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5}
 #toast button{background:var(--yel);color:#11132b;min-height:44px}
-@media(max-width:600px){.wrap{padding-inline:16px}.logo{height:52px}h1{font-size:25px;flex:1 1 calc(100% - 130px)}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
-</style></head><body>
+@media(max-width:600px){.tile b{font-size:24px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:16px}.logo{height:52px}h1{font-size:25px;flex:1 1 calc(100% - 130px)}.tabs button{font-size:15px}.prog{justify-content:flex-start}.bar{flex:1}.lrow{grid-template-columns:auto 64px 1fr}.lrow>:last-child:not(:nth-child(3)){grid-column:3}.lrow.d{grid-template-columns:84px 1fr}.lrow.d>:last-child{grid-column:2}.ph{width:64px;height:52px}.d .ph{width:84px;height:64px}dialog{height:100%;width:100%;border-radius:0}}
+</style></head><body class="locked">
 <header id="head"><div class="wrap">
-<div class="top"><img class="logo" src="logo.png" alt="DSK" width="356" height="186"><h1 data-t="title"></h1><button id="who"></button><button id="lang"></button></div>
+<div class="top"><img class="logo" src="logo.png" alt="DSK" width="356" height="186"><h1 id="title"></h1><b id="who"></b><button id="out" data-t="out"></button><button id="lang"></button></div>
 <div class="live"><span role="status"><i class="dot"></i><b id="upd"></b></span><span id="next"></span><button id="ref" data-t="refresh"></button><div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div></div>
-<div class="tabs" role="tablist"><button role="tab" id="t0"></button><button role="tab" id="t1"></button><button role="tab" id="t2"></button></div>
+<div class="tabs" role="tablist"><button role="tab" id="t3"></button><button role="tab" id="t0"></button><button role="tab" id="t1"></button><button role="tab" id="t2"></button></div>
 </div></header>
 <div class="demo"><div class="wrap"><p data-t="demo"></p><button id="sim" data-t="sim"></button><button id="reset" class="quiet"></button></div></div>
 <main class="wrap" id="main"></main>
@@ -105,7 +121,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:va
 const $=i=>document.getElementById(i);
 const TX={
 title:['ออเดอร์ที่ต้องแพ็ค','Orders to pack'],refresh:['อัปเดตตอนนี้','Update now'],
-demo:['ตัวอย่างสำหรับทดลอง: ออเดอร์ทั้งหมดเป็นข้อมูลสมมติ ยังไม่เชื่อมต่อกับ ZORT','Demo: every order here is made up. Not connected to ZORT.'],
+demo:['ตัวอย่างสำหรับทดลอง: ออเดอร์และเวลาทำงานเป็นข้อมูลสมมติ ยังไม่เชื่อมต่อกับ ZORT','Demo: orders and work times here are made up. Not connected to ZORT.'],
 sim:['จำลองออเดอร์ใหม่','Simulate a new order'],reset:['เริ่มใหม่','Start over'],reset2:['แตะอีกครั้งเพื่อลบทั้งหมด','Tap again to clear everything'],
 t0:['ต้องแพ็ค','To pack'],t1:['พิมพ์ใบจัดส่ง','Print labels'],t2:['เสร็จแล้ว','Finished'],
 packer:['ผู้แพ็ค','Packer'],updated:['อัปเดตล่าสุด','Last updated'],nextin:['อัปเดตอีกครั้งใน','Next update in'],
@@ -124,9 +140,20 @@ back:['กลับไปแพ็คใหม่','Back to packing'],preview:['
 printed:['พิมพ์แล้ว ติดบนกล่องแล้ว','Printed and stuck on the box'],to:['ผู้รับ','To'],samplel:['ตัวอย่าง ห้ามใช้ส่งจริง','Sample, not for shipping'],
 search:['ค้นหาเลขออเดอร์','Search by order number'],keep:['เก็บรูปไว้ 3 สัปดาห์ แล้วลบอัตโนมัติ','Photos are kept for 3 weeks, then deleted automatically'],
 del:['ลบรูปวันที่','Photo deleted on'],nophoto:['ลบรูปแล้ว','Photo deleted'],nofound:['ไม่พบออเดอร์นี้','No order found'],
-order:['เลขออเดอร์','Order'],time:['เวลาแพ็ค','Packed at'],choose:['ใครกำลังแพ็ค?','Who is packing?'],items:['สินค้า','Items'],relabel:['พิมพ์ใบจัดส่งอีกครั้ง','Print the label again'],nostore:['เครื่องนี้บันทึกข้อมูลไม่ได้ รูปจะหายเมื่อปิดหน้า','This device cannot save. Photos are lost when the page closes']};
+order:['เลขออเดอร์','Order'],time:['เวลาแพ็ค','Packed at'],choose:['คุณคือใคร?','Who are you?'],pin:['ใส่รหัส 4 หลัก','Enter your 4-digit password'],bad:['รหัสไม่ถูกต้อง ลองอีกครั้ง','Wrong password. Try again'],other2:['เปลี่ยนผู้ใช้','Change user'],erase:['ลบ','Delete'],out:['ออกจากระบบ','Log out'],
+idle:['ออกจากระบบอัตโนมัติ เพราะไม่มีการใช้งาน 30 นาที','Logged out after 30 minutes without use'],
+t3:['ภาพรวม','Overview'],atitle:['ภาพรวมการทำงาน','Team overview'],d1:['วันนี้','Today'],d7:['7 วัน','7 days'],d21:['3 สัปดาห์','3 weeks'],
+packedn:['ออเดอร์ที่แพ็คแล้ว','Orders packed'],waiting:['รอแพ็คตอนนี้','Waiting to be packed now'],avg:['เวลาเฉลี่ยต่อออเดอร์','Average time per order'],rate:['ออเดอร์ต่อชั่วโมงที่เข้าระบบ','Orders per hour logged in'],
+workers:['พนักงาน','Workers'],wname:['ชื่อ','Name'],status:['สถานะ','Status'],on:['กำลังทำงาน','Logged in'],off:['ออกแล้ว','Logged out'],never:['ยังไม่เข้าระบบ','Not logged in yet'],hours:['เวลาที่เข้าระบบ','Time logged in'],
+fair:['ออเดอร์มีขนาดไม่เท่ากัน ดูจำนวนชิ้นประกอบก่อนเปรียบเทียบพนักงาน','Orders differ in size, so check the pieces too before comparing workers.'],
+logs:['เวลาเข้าและออกจากระบบ','Logins and logouts'],lin:['เข้า','Logged in'],lout:['ออก','Logged out'],dur:['ระยะเวลา','Duration'],auto:['ไม่ได้กดออก','did not log out'],
+each:['เวลาที่ใช้แต่ละออเดอร์','Time taken for each order'],took:['ใช้เวลา','Time taken'],started:['จับเวลาตั้งแต่กดเริ่มแพ็คจนถึงยืนยันรูป','Timed from tapping Start packing to confirming the photo.'],more:['ดูเพิ่ม','Show more'],nodata:['ยังไม่มีข้อมูล','Nothing yet'],chn:['ช่องทาง','Channel'],items:['สินค้า','Items'],relabel:['พิมพ์ใบจัดส่งอีกครั้ง','Print the label again'],nostore:['เครื่องนี้บันทึกข้อมูลไม่ได้ รูปจะหายเมื่อปิดหน้า','This device cannot save. Photos are lost when the page closes']};
 const CH={tt:['TikTok','#000'],sp:['Shopee','#ee4d2d'],lz:['Lazada','#4a1fd1'],ot:['Facebook','#1877f2']};
-const PACK=[['นก','Nok'],['เอ็ม','Em'],['ฝน','Fon']];
+const PACK=[['นก','Nok'],['เอ็ม','Em'],['ฝน','Fon']],ADMIN=PACK.length,USERS=[...PACK,['แอดมิน','Admin']];
+// Demo only: this file is public, so a password checked here hides the page but does not protect real data.
+// The real version must check passwords on a server.
+const PIN='1234',IDLE=18e5,STALE=18e4;
+let me=null,pick=null,pin='',bad=false,lastAct=Date.now(),span=1,more=20;
 const PR=[['เทปสะท้อนแสง 2 นิ้ว สีเหลือง','Reflective tape 2 in, yellow','#ffd21f'],['เทปสะท้อนแสง 2 นิ้ว สีแดง','Reflective tape 2 in, red','#e0202f'],['เทปสะท้อนแสง 1 นิ้ว สีขาว','Reflective tape 1 in, white','#e8ebf2'],['เทปผ้า 2 นิ้ว สีดำ','Cloth tape 2 in, black','#2a2c38'],['เทปผ้า 2 นิ้ว สีน้ำเงิน','Cloth tape 2 in, blue','#2450d6'],['เทปผ้า 3 นิ้ว สีเขียว','Cloth tape 3 in, green','#1d8a4c'],['เทปกาวสองหน้า 1 นิ้ว','Double-sided tape 1 in','#d9b98a'],['เทปตีเส้นพื้น สีส้ม','Floor marking tape, orange','#ff7a1a']];
 const DAY=864e5,KEEP=21,EVERY=300,MAXQ=20;
 let S,L=0,tab=0,fc='all',fu='all',sel=new Set(),left=EVERY,cur=null,q='',armed=0,tt,store=true,view='';
@@ -144,6 +171,8 @@ function mk(ch,off,items,cod,ago,extra){
   const no=ch=='sp'?String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'DEMO'+tail:ch=='lz'?'100000000000'+tail:ch=='tt'?'58000000000000'+tail:'SO-DEMO-'+tail;
   return{id:n,ch,no,due:off==null?null:mid(new Date(mid()+DAY*(off+.5))),items,cod:!!cod,at:Date.now()-ago*6e4,st:0,seed:1,...extra};
 }
+const shots=new Map();
+const pic=o=>o.photo||(o.shot?shots.get(o.no)||shots.set(o.no,sampleShot(PR[o.items[0][0]][2],o.no)).get(o.no):'');
 function sampleShot(col,no){
   const c=document.createElement('canvas');c.width=640;c.height=480;const x=c.getContext('2d'),P=(f,...a)=>{x.fillStyle=f;x.beginPath();a.forEach(([i,j])=>x.lineTo(i,j));x.fill()};
   P('#8f98a3',[0,0],[640,0],[640,480],[0,480]);P('#c9ced4',[0,170],[640,170],[640,480],[0,480]);
@@ -160,15 +189,53 @@ function seedPack(){
   mk('tt',1,I([2,1]),0,150),mk('tt',1,I([0,3],[1,3]),1,132),mk('lz',1,I([7,2]),0,120),mk('tt',1,I([5,1]),1,66),mk('sp',1,I([6,10]),0,52),
   mk('sp',null,I([3,2]),0,210),mk('sp',null,I([4,1],[3,1]),0,190),mk('tt',2,I([6,2]),0,175),mk('lz',3,I([0,1]),1,160),mk('ot',null,I([7,4],[0,2]),0,140));
 }
-function fresh(){
-  S={n:1,o:[],who:S?.who??0,L,day:mid()};seedPack();
-  [['tt',2,0,1,18],['sp',2,1,0,46],['lz',1,2,1,9],['sp',1,0,3,27],['tt',1,4,2,33],['tt',2,0,7,DAY/6e4*2],['sp',2,3,4,DAY/6e4*9],['lz',2,1,6,DAY/6e4*20]].forEach(([ch,st,who,p,ago])=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);o.st=st;o.who=who%3;o.done=Date.now()-ago*6e4;o.photo=sampleShot(PR[p][2],o.no);S.o.push(o)});
+function seedDone(){
+  const old=(ch,st,who,p,ago,took)=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);Object.assign(o,{st,who,shot:1,took,done:Date.now()-ago*6e4});S.o.push(o)};
+  // Sample shifts for today and the two days before: [worker, minutes logged in, minutes between orders]
+  [0,1,2].forEach(d=>[[0,128,12],[1,121,16],[2,112,14]].forEach(([w,len,gap],i)=>{
+    const end=d*1440+6+i*9+d*7;S.log.push({id:'demo'+d+w,u:w,in:Date.now()-(end+len)*6e4,out:Date.now()-end*6e4,seed:1});
+    for(let k=0,m=end+4;m<end+len-8;k++,m+=gap+(k*5+w)%4)old(['tt','sp','lz'][(k+w)%3],d||k?2:1,w,(k*3+w+d)%8,m,(170+(k*83+w*47+d*31)%200)*1e3)}));
+  old('sp',2,1,4,9*1440,265e3);old('lz',2,0,6,20*1440,310e3);
 }
+function seedAll(){seedPack();seedDone();S.day=mid();S.v=2}
+function fresh(){const m=mine();S={n:1,o:[],L,log:m?[m]:[]};seedAll()}
 const db=new Promise(r=>{setTimeout(()=>r(null),3000);try{const q=indexedDB.open('dsk-packing-demo',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
 const tabs=window.BroadcastChannel?new BroadcastChannel('dsk-packing-demo'):null;
 async function save(){const d=await db,fail=()=>{if(store){store=false;toast(t('nostore'))}};if(!d)return fail();try{const x=d.transaction('s','readwrite');x.objectStore('s').put(S,'state');x.onabort=fail;x.oncomplete=()=>tabs?.postMessage(1)}catch{fail()}}
 async function load(){const d=await db;if(!d)return null;return new Promise(r=>{try{const x=d.transaction('s').objectStore('s').get('state');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}catch{r(null)}})}
-function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.photo&&o.done<old)delete o.photo})}
+function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.done<old){delete o.photo;delete o.shot}});S.log=S.log.filter(l=>l.in>=old)}
+
+const ses=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{}};
+const loc2=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const mine=()=>me&&S?.log.find(l=>l.id==me.id);
+const beat=()=>me&&loc2('dsk-seen-'+me.id,Date.now());
+// A page that was closed without logging out counts as logged out when it was last open.
+function closeStale(){let n=0;S.log.forEach(l=>{if(l.out||l.id==me?.id)return;const seen=+loc2('dsk-seen-'+l.id)||l.in;if(Date.now()-seen>STALE){l.out=seen;l.auto=1;loc2('dsk-seen-'+l.id,null);n++}});if(n)save()}
+function login(u){closeStale();me={u,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};S.log.push({id:me.id,u,in:Date.now()});ses('dsk-me',me.id);beat();lastAct=Date.now();
+  tab=u==ADMIN?3:0;fc=fu='all';q='';sel.clear();pick=null;pin='';span=1;more=20;save();render();scrollTo(0,0);if(!store)toast(t('nostore'))}
+function logout(at,auto){const l=mine();if(l&&!l.out){l.out=at||Date.now();if(auto)l.auto=1}loc2('dsk-seen-'+me.id,null);ses('dsk-me',null);
+  if($('dlg').open)shut();me=null;pick=null;pin='';bad=false;$('toast').hidden=true;save();render();if(auto)toast(t('idle'))}
+function digit(k){if(pick==null)return;if(k=='del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;bad=false;
+  if(pin.length==4){if(pin==PIN)return login(pick);pin='';bad=true}render()}
+function loginView(){const L0=`<button data-lang>${L?'ภาษาไทย':'English'}</button>`,logo='<img class="logo" src="logo.png" alt="DSK" width="356" height="186">';
+  return pick==null?`<div class="login">${logo}<h2>${t('choose')}</h2><div class="names">${USERS.map((n,i)=>`<button data-user="${i}" class="${i==ADMIN?'adm':''}">${n[L]}</button>`).join('')}</div>${L0}</div>`
+  :`<div class="login">${logo}<h2>${USERS[pick][L]}</h2><p>${t('pin')}</p><div class="dots" aria-label="${pin.length} / 4" role="img">${[0,1,2,3].map(i=>`<i class="${i<pin.length?'f':''}"></i>`).join('')}</div><p class="err" role="alert">${bad?t('bad'):''}</p><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button class="sm" data-users>${t('other2')}</button><button data-k="0">0</button><button class="sm" data-k="del">${t('erase')}</button></div></div>`}
+const span2=ms=>{const m=Math.round(ms/6e4),h=m/60|0;return h?(L?`${h}h ${m%60}m`:`${h} ชม. ${m%60} นาที`):(L?`${m}m`:`${m} นาที`)};
+const took=ms=>{if(ms==null)return'–';const x=Math.max(1,Math.round(ms/1e3)),m=x/60|0;return m?(L?`${m}m ${x%60}s`:`${m} นาที ${x%60} วิ`):(L?`${x}s`:`${x} วิ`)};
+function admin(){closeStale();
+  const from=mid(new Date(mid()-(span-1)*DAY+DAY/2)),now=Date.now(),done=S.o.filter(o=>o.st&&o.done>=from).sort((a,b)=>b.done-a.done);
+  const logs=S.log.filter(l=>(l.out||now)>=from).sort((a,b)=>b.in-a.in);
+  const sum=(g,f)=>g.reduce((a,x)=>a+f(x),0),mean=g=>{const k=g.filter(o=>o.took!=null);return k.length?sum(k,o=>o.took)/k.length:null};
+  const time=g=>sum(g,l=>(l.out||now)-Math.max(l.in,from)),rate=(n,ms)=>ms>=6e4?(n/(ms/36e5)).toFixed(1):'–';
+  const W=PACK.map((n,u)=>{const g=done.filter(o=>o.who==u),l=logs.filter(x=>x.u==u);return{n:n[L],g,l,on:l.some(x=>!x.out),ms:time(l)}}),max=Math.max(1,...W.map(w=>w.g.length));
+  const wl=logs.filter(l=>l.u!=ADMIN),stamp=x=>span>1?`${new Date(x).toLocaleDateString(loc(),{day:'numeric',month:'short'})} ${clock(x)}`:clock(x);
+  const tile=(v,k)=>`<div class="tile"><b>${v}</b>${k}</div>`,th=(...a)=>`<tr>${a.map(x=>`<th class="${x[1]?'n':''}">${t(x[0])}</th>`).join('')}</tr>`;
+  const none=`<p class="empty">${t('nodata')}</p>`;
+  return`<div class="chips">${[1,7,21].map(d=>`<button data-span="${d}" aria-pressed="${span==d}">${t('d'+d)}</button>`).join('')}</div>
+  <div class="tiles">${tile(done.length,t('packedn'))}${tile(list(0).length,t('waiting'))}${tile(took(mean(done)),t('avg'))}${tile(rate(sum(W,w=>w.g.length),time(wl)),t('rate'))}</div>
+  <section><h2>${t('workers')}</h2><div class="scroll"><table>${th(['wname'],['status'],['packedn'],['pcs',1],['avg',1],['hours',1],['rate',1])}${W.map(w=>`<tr><td><b>${w.n}</b></td><td>${w.on?`<span class="on">${t('on')}</span>`:w.l.length?`${t('off')} ${stamp(Math.max(...w.l.map(l=>l.out)))}`:t('never')}</td><td><span class="hb"><i style="width:${w.g.length/max*120}px"></i><b>${w.g.length}</b></span></td><td class="n">${sum(w.g,o=>sum(o.items,i=>i[1]))}</td><td class="n">${took(mean(w.g))}</td><td class="n">${span2(w.ms)}</td><td class="n">${rate(w.g.length,w.ms)}</td></tr>`).join('')}</table></div><p class="note">${t('fair')}</p></section>
+  <section><h2>${t('logs')}</h2>${logs.length?`<div class="scroll"><table>${th(['wname'],['lin'],['lout'],['dur',1])}${logs.map(l=>`<tr><td><b>${USERS[l.u][L]}</b></td><td>${stamp(l.in)}</td><td>${l.out?stamp(l.out)+(l.auto?` <span class="tag">${t('auto')}</span>`:''):`<span class="on">${t('on')}</span>`}</td><td class="n">${span2((l.out||now)-l.in)}</td></tr>`).join('')}</table></div>`:none}</section>
+  <section><h2>${t('each')}</h2><p class="note">${t('started')}</p>${done.length?`<div class="scroll"><table>${th(['order'],['chn'],['packer'],['time'],['pcs',1],['took',1])}${done.slice(0,more).map(o=>`<tr><td>${num(o)}</td><td>${chan(o)}</td><td>${USERS[o.who][L]}</td><td>${stamp(o.done)}</td><td class="n">${sum(o.items,i=>i[1])}</td><td class="n"><b>${took(o.took)}</b></td></tr>`).join('')}</table></div>${done.length>more?`<p style="text-align:center;margin-top:14px"><button data-more>${t('more')} (${done.length-more})</button></p>`:''}`:none}</section>`}
 
 const chan=o=>`<span class="ch" style="--c:${CH[o.ch][1]}">${CH[o.ch][0]}</span>`;
 const num=o=>`<span class="no">${o.no.slice(0,-4)}<b>${o.no.slice(-4)}</b></span>`;
@@ -178,18 +245,20 @@ const list=n=>S.o.filter(o=>o.st==n);
 
 function head(){
   document.documentElement.lang=L?'en':'th';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('who').textContent=t('packer')+': '+PACK[S.who][L];$('lang').textContent=L?'ภาษาไทย':'English';$('lang').lang=L?'th':'en';
+  const ad=me.u==ADMIN;$('title').textContent=t(ad?'atitle':'title');$('who').textContent=USERS[me.u][L];$('lang').textContent=L?'ภาษาไทย':'English';$('lang').lang=L?'th':'en';
   $('reset').textContent=t(armed?'reset2':'reset');
-  [0,1,2].forEach(i=>{const b=$('t'+i);b.setAttribute('aria-selected',tab==i);b.innerHTML=`<span>${list(i).length}</span>${t('t'+i)}`});
+  [0,1,2,3].forEach(i=>{const b=$('t'+i);b.hidden=ad?i<2:i>2;b.setAttribute('aria-selected',tab==i);b.innerHTML=`<span>${i>2?PACK.length:list(i).length}</span>${t(i>2?'workers':'t'+i)}`});
   const d=S.o.filter(o=>o.st&&o.done>=mid()).length,a=d+list(0).length;
   $('ptxt').textContent=`${t('prog')} ${d} / ${a}`;$('pbar').style.width=(a?d/a*100:0)+'%';time();
 }
-function time(){const on=navigator.onLine!==false;$('head').classList.toggle('off',!on);
+function time(){if(!me)return;const on=navigator.onLine!==false;$('head').classList.toggle('off',!on);
   $('upd').textContent=on?t('updated')+' '+clock(S.upd||Date.now()):t('offline');
   $('next').textContent=on?`${t('nextin')} ${left/60|0}:${String(left%60).padStart(2,'0')}`:''}
-function render(){head();
-  const m=$('main');
-  if(tab==0){
+function render(){const m=$('main');document.body.classList.toggle('locked',!me);
+  if(!me){document.documentElement.lang=L?'en':'th';m.innerHTML=loginView();return}
+  head();
+  if(tab==3)m.innerHTML=admin();
+  else if(tab==0){
     const all=list(0),C=k=>k=='all'||k,okc=o=>fc=='all'||o.ch==fc,oku=o=>fu=='all'||urg(o)==fu;
     const chip=(g,k,h,n,on)=>`<button data-${g}="${k}" aria-pressed="${on}">${h} <span>${n}</span></button>`;
     const sh=all.filter(o=>okc(o)&&oku(o)).sort((a,b)=>urg(a)-urg(b)||a.at-b.at);
@@ -204,73 +273,80 @@ function render(){head();
     m.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}"><p class="note">${t('keep')}</p></div><div id="hist"></div>`;hist();
   }
 }
-const thumb=o=>`<button class="ph" data-see="${o.id}" aria-label="${o.no}">${o.photo?`<img alt="" src="${o.photo}">`:t('nophoto')}</button>`;
+const thumb=o=>`<button class="ph" data-see="${o.id}" aria-label="${o.no}">${pic(o)?`<img alt="" src="${pic(o)}">`:t('nophoto')}</button>`;
 function hist(){const g=list(2).filter(o=>o.no.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>b.done-a.done);
-  $('hist').innerHTML=g.map(o=>`<div class="lrow d" style="grid-template-columns:${innerWidth>600?'84px 1fr auto':''}">${thumb(o)}<div>${num(o)}<div>${chan(o)}</div></div><div>${PACK[o.who][L]}, ${day(o.done)} ${clock(o.done)}</div></div>`).join('')||`<p class="empty">${t('nofound')}</p>`}
+  $('hist').innerHTML=g.map(o=>`<div class="lrow d" style="grid-template-columns:${innerWidth>600?'84px 1fr auto':''}">${thumb(o)}<div>${num(o)}<div>${chan(o)}</div></div><div>${USERS[o.who][L]}, ${day(o.done)} ${clock(o.done)}</div></div>`).join('')||`<p class="empty">${t('nofound')}</p>`}
 
 function show(h,v=''){view=v;$('dlg').innerHTML=`<div class="in">${h}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function sheet(){const o=cur.o,multi=o.items.length>1,ready=!multi||cur.tk.size==o.items.length;
   const top=`<div class="row"><div class="row">${chan(o)}${due(o)}${o.cod?'<span class="tag">COD</span>':''}</div><button data-x>${t('close')}</button></div>${num(o)}`;
-  if(cur.photo)return show(`${top}<h2>${t('check')}</h2><img class="shot" alt="" src="${cur.photo}"><div class="chips" style="align-items:center"><b>${t('packer')}</b>${PACK.map((n,i)=>`<button data-w="${i}" aria-pressed="${S.who==i}">${n[L]}</button>`).join('')}</div><div class="two"><button class="big" data-retake>${t('retake')}</button><button class="big pri" data-ok>${t('ok')}</button></div>`,'sheet');
+  if(cur.photo)return show(`${top}<h2>${t('check')}</h2><img class="shot" alt="" src="${cur.photo}"><div class="two"><button class="big" data-retake>${t('retake')}</button><button class="big pri" data-ok>${t('ok')}</button></div>`,'sheet');
   show(`${top}<h2>${t(multi?'ticks':'one')}</h2>${o.items.map((i,k)=>multi?`<button class="tick" data-tk="${k}" aria-pressed="${cur.tk.has(k)}">${item(i)}<i>${TICK}</i></button>`:`<div class="it">${item(i)}</div>`).join('')}
   <label class="big file ${ready?'':'dis'}">${t(ready?'take':'tickfirst')}<input id="cam" type="file" accept="image/*" capture="environment" aria-label="${t('take')}" ${ready?'':'disabled'}></label>
   <button data-sample ${ready?'':'disabled'}>${t('sample')}</button>`,'sheet')}
 function labels(ids){cur={ids};show(`<div class="row"><h2>${t('preview')} (${ids.length})</h2><button data-x>${t('close')}</button></div><div class="labels">${ids.map(i=>S.o.find(o=>o.id==i)).map(o=>`<div class="lab"><b>${CH[o.ch][0]}${o.cod?' · COD':''}</b><div class="code"></div><span>${o.no}</span><span>${t('to')}: ส****ย ก****</span><span>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</span><b style="font-size:14px">${t('samplel')}</b></div>`).join('')}</div><p class="note">${t('pnote')}</p><button class="big pri" data-printed>${t('printed')}</button>`,'labels')}
-function see(o){cur={o};show(`<div class="row"><h2>${t('order')} ${o.no.slice(-4)}</h2><button data-x>${t('close')}</button></div>${o.photo?`<img class="shot" alt="" src="${o.photo}">`:`<p class="empty">${t('nophoto')}</p>`}<dl><dt>${t('order')}</dt><dd>${o.no}</dd><dt>${t('items')}</dt><dd>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</dd><dt>${t('packer')}</dt><dd>${PACK[o.who][L]}</dd><dt>${t('time')}</dt><dd>${day(o.done)} ${clock(o.done)}</dd>${o.photo?`<dt>${t('del')}</dt><dd>${day(o.done+KEEP*DAY)}</dd>`:''}</dl>${o.st==2?`<button data-relabel>${t('relabel')}</button>`:''}`,'see')}
-function names(){show(`<div class="row"><h2>${t('choose')}</h2><button data-x>${t('close')}</button></div><div class="names">${PACK.map((n,i)=>`<button data-who="${i}" aria-pressed="${S.who==i}">${n[L]}</button>`).join('')}</div>`,'names')}
+function see(o){cur={o};show(`<div class="row"><h2>${t('order')} ${o.no.slice(-4)}</h2><button data-x>${t('close')}</button></div>${pic(o)?`<img class="shot" alt="" src="${pic(o)}">`:`<p class="empty">${t('nophoto')}</p>`}<dl><dt>${t('order')}</dt><dd>${o.no}</dd><dt>${t('items')}</dt><dd>${o.items.map(([p,n])=>PR[p][L]+' × '+n).join('<br>')}</dd><dt>${t('packer')}</dt><dd>${USERS[o.who][L]}</dd><dt>${t('took')}</dt><dd>${took(o.took)}</dd><dt>${t('time')}</dt><dd>${day(o.done)} ${clock(o.done)}</dd>${pic(o)?`<dt>${t('del')}</dt><dd>${day(o.done+KEEP*DAY)}</dd>`:''}</dl>${o.st==2?`<button data-relabel>${t('relabel')}</button>`:''}`,'see')}
 const shut=()=>$('dlg').close();
 let undo=null;
-function toast(m,u){clearTimeout(tt);undo=u;$('toast').innerHTML=`<span>${m}</span>${u?`<button id="undo">${t('undo')}</button>`:''}`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
+function toast(m,u){if(!me&&m!=t('idle'))return;clearTimeout(tt);undo=u;$('toast').innerHTML=`<span>${m}</span>${u?`<button id="undo">${t('undo')}</button>`:''}`;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
 function arrive(k){
   S.o.forEach(o=>delete o.fresh);const R=n=>Math.random()*n|0;
   for(let i=0;i<k;i++){const ch=['tt','sp','lz'][R(3)],a=R(8),it=[[a,1+R(4)]];if(R(3)==0)it.push([(a+3)%8,1+R(3)]);S.o.push(mk(ch,[0,1,2][R(3)],it,R(3)==0,0,{fresh:1}))}
   S.upd=Date.now();left=EVERY;purge();save();render();toast(k?`${t('newo')}: ${k}`:t('nonew'))}
-function unpack(o){o.st=0;delete o.photo;delete o.done;delete o.who;save();render()}
+function unpack(o){o.st=0;delete o.photo;delete o.shot;delete o.done;delete o.who;if(o.took)o.spent=o.took;delete o.took;save();render()}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,input');if(!b)return;const d=b.dataset,f=i=>S.o.find(o=>o.id==i);
-  if(b.id[0]=='t'&&b.role=='tab'||/^t[012]$/.test(b.id)){tab=+b.id[1];render()}
+  if(b.id[0]=='t'&&b.role=='tab'||/^t[0-3]$/.test(b.id)){tab=+b.id[1];render()}
   else if(b.id=='lang'){L=1-L;S.L=L;save();render()}
-  else if(b.id=='who')names();
+  else if('lang'in d){L=1-L;S.L=L;save();render()}
+  else if(d.user){pick=+d.user;pin='';bad=false;render()}
+  else if('users'in d){pick=null;pin='';bad=false;render()}
+  else if(d.k){digit(d.k);document.querySelector(`[data-k="${d.k}"]`)?.focus({preventScroll:true})}
+  else if(!me)return;
+  else if(b.id=='out')logout();
+  else if(d.span){span=+d.span;more=20;render()}
+  else if('more'in d){more+=50;render()}
   else if(b.id=='ref')arrive(Math.random()*3|0);
-  else if(b.id=='sim'){tab=0;fc=fu='all';arrive(1)}
-  else if(b.id=='reset'){if(armed){armed=0;fresh();S.upd=Date.now();left=EVERY;tab=0;fc=fu='all';q='';sel.clear();$('toast').hidden=true;save();render()}else{armed=1;head();setTimeout(()=>{armed=0;head()},4000)}}
+  else if(b.id=='sim'){if(me.u!=ADMIN)tab=0;fc=fu='all';arrive(1)}
+  else if(b.id=='reset'){if(armed){armed=0;fresh();S.upd=Date.now();left=EVERY;tab=me.u==ADMIN?3:0;fc=fu='all';q='';sel.clear();$('toast').hidden=true;save();render()}else{armed=1;head();setTimeout(()=>{armed=0;head()},4000)}}
   else if(b.id=='undo'){$('toast').hidden=true;undo?.()}
   else if(b.id=='all'){const g=list(1);sel=new Set(b.checked?g.map(o=>o.id):[]);render();$('all').focus()}
   else if(b.id=='print')labels([...sel]);
   else if(d.u!=null){fu=d.u=='all'?'all':+d.u;render()}
   else if(d.c){fc=d.c;render()}
-  else if(d.open){cur={o:f(d.open),tk:new Set()};delete cur.o.fresh;sheet()}
+  else if(d.open){cur={o:f(d.open),tk:new Set(),t0:Date.now()};delete cur.o.fresh;sheet()}
   else if(d.sel){const i=+d.sel;sel.has(i)?sel.delete(i):sel.add(i);render();document.querySelector(`[data-sel="${i}"]`)?.focus()}
   else if(d.back)unpack(f(d.back));
   else if(d.see)see(f(d.see));
   else if('x'in d)shut();
-  else if(d.who!=null){S.who=+d.who;save();shut();render()}
-  else if(d.w!=null){S.who=+d.w;save();sheet();head();document.querySelector(`[data-w="${d.w}"]`)?.focus()}
   else if(d.tk!=null){const k=+d.tk;cur.tk.has(k)?cur.tk.delete(k):cur.tk.add(k);sheet();document.querySelector(`[data-tk="${k}"]`)?.focus()}
   else if('sample'in d){cur.photo=sampleShot(PR[cur.o.items[0][0]][2],cur.o.no);sheet()}
   else if('retake'in d){cur.photo=null;sheet()}
-  else if('ok'in d){const o=cur.o;Object.assign(o,{st:1,photo:cur.photo,who:S.who,done:Date.now()});delete o.seed;sel.add(o.id);save();shut();render();toast(`${t('packed')} ${o.no.slice(-4)}`,()=>{if(o.st==1)unpack(o)})}
+  else if('ok'in d){const o=cur.o;Object.assign(o,{st:1,photo:cur.photo,who:me.u,done:Date.now(),took:(o.spent||0)+Date.now()-cur.t0});delete o.spent;delete o.seed;sel.add(o.id);save();shut();render();toast(`${t('packed')} ${o.no.slice(-4)}`,()=>{if(o.st==1)unpack(o)})}
   else if('relabel'in d)labels([cur.o.id]);
   else if('printed'in d){const g=cur.ids.map(f).filter(o=>o.st==1);g.forEach(o=>{o.st=2;sel.delete(o.id)});save();shut();render();if(g.length)toast(`${t('t2')}: ${g.length}`,()=>{g.forEach(o=>{o.st=1;sel.add(o.id)});save();render()})}
 });
+document.addEventListener('keydown',e=>{if(me||pick==null||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key))digit(e.key);else if(e.key=='Backspace')digit('del')});
+['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{lastAct=Date.now()},true));
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;hist()}});
 document.addEventListener('change',async e=>{if(e.target.id!='cam')return;const f=e.target.files[0],me=cur;if(!f)return;const u=URL.createObjectURL(f);
   try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);me.photo=c.toDataURL('image/jpeg',.72);if(cur==me&&$('dlg').open)sheet()}
   catch{show(`<h2>${t('badimg')}</h2><button class="big pri" data-again>${t('retake')}</button>`);document.querySelector('[data-again]').onclick=sheet}
   finally{URL.revokeObjectURL(u)}});
-$('dlg').addEventListener('close',()=>{cur=null;$('dlg').innerHTML='';render()});
+$('dlg').addEventListener('close',()=>{if(view=='sheet'&&cur?.t0&&!cur.o.st){cur.o.spent=(cur.o.spent||0)+Date.now()-cur.t0;save()}cur=null;$('dlg').innerHTML='';render()});
 if(tabs)tabs.onmessage=async()=>{
-  const n=await load();if(!n?.o)return;S=n;
+  const n=await load();if(!n?.o)return;S=n;S.log??=[];if(me&&mine()?.out)return logout();
   if(cur?.o){const o=S.o.find(o=>o.id==cur.o.id);if(!o||view=='sheet'&&o.st){shut();toast(t('taken'))}else cur.o=o}
   render()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('online',time);addEventListener('offline',time);
 (async()=>{
   const old=await load();
-  if(old?.o){S=old;L=S.L|0;if(S.day!=mid()){S.o=S.o.filter(o=>!o.seed);S.day=mid();seedPack()}purge()}else fresh();
-  S.upd=Date.now();save();render();
-  setInterval(()=>{if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(list(0).length<MAXQ?1+Math.random()*2|0:0)}time()},1000);
+  if(old?.o){S=old;L=S.L|0;S.log??=[];if(S.day!=mid()||S.v!=2){S.o=S.o.filter(o=>!o.seed);S.log=S.log.filter(l=>!l.seed);seedAll()}purge()}else fresh();
+  const id=ses('dsk-me'),l=S.log.find(x=>x.id==id&&!x.out);if(l&&Date.now()-(+loc2('dsk-seen-'+id)||l.in)<IDLE){me={u:l.u,id};tab=me.u==ADMIN?3:0}
+  S.upd=Date.now();closeStale();save();beat();render();
+  setInterval(()=>{if(me){if(mine()?.out)return logout();if(Date.now()-lastAct>IDLE)return logout(lastAct,1);beat()}if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(list(0).length<MAXQ?1+Math.random()*2|0:0)}time()},1000);
 })();
 }
 </script></body></html>
