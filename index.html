@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="แพ็คของ">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f2b);--ink:light-dark(#11132b,#f1f2ff);--mute:light-dark(#555a78,#adb3d9);--line:light-dark(#d5d8ea,#333a70);--card:light-dark(#fff,#171c47);--soft:light-dark(#eef0ff,#20265c);--blue:#2331d9;--link:light-dark(#2331d9,#aab3ff);--red:#d3152e;--redtxt:light-dark(#c01028,#ff9aa6);--redsoft:light-dark(#ffe9ec,#4a1330);--yel:#ffd21f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -118,7 +118,7 @@ ticks:['แตะสินค้าแต่ละรายการเมื่
 take:['ถ่ายรูปพัสดุ','Take a photo of the parcel'],tickfirst:['แตะสินค้าให้ครบก่อนถ่ายรูป','Tap every item before the photo'],
 sample:['ไม่มีกล้อง? ใช้รูปตัวอย่าง','No camera? Use a sample photo'],retake:['ถ่ายใหม่','Retake'],ok:['ยืนยัน แพ็คเสร็จแล้ว','Confirm, it is packed'],check:['รูปชัดเจนไหม?','Is the photo clear?'],
 close:['ปิด','Close'],badimg:['เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่','That photo could not be opened. Try again'],
-packed:['แพ็คเสร็จแล้ว','Packed'],undo:['ย้อนกลับ','Undo'],newo:['มีออเดอร์ใหม่','New orders'],nonew:['ไม่มีออเดอร์ใหม่','No new orders'],
+packed:['แพ็คเสร็จแล้ว','Packed'],undo:['ย้อนกลับ','Undo'],newo:['มีออเดอร์ใหม่','New orders'],taken:['ออเดอร์นี้แพ็คไปแล้วในอีกหน้าจอ','This order was already packed on another screen'],nonew:['ไม่มีออเดอร์ใหม่','No new orders'],
 selall:['เลือกทั้งหมด','Select all'],print:['พิมพ์ใบจัดส่งที่เลือก','Print selected labels'],nolab:['ไม่มีใบจัดส่งที่ต้องพิมพ์','No labels to print'],
 back:['กลับไปแพ็คใหม่','Back to packing'],preview:['ใบจัดส่ง','Delivery labels'],pnote:['ในระบบจริง ปุ่มนี้จะส่งใบจัดส่งจริงไปที่เครื่องพิมพ์ ตัวอย่างนี้ยังไม่พิมพ์กระดาษ','In the real version this sends the real label to the printer. The demo does not print.'],
 printed:['พิมพ์แล้ว ติดบนกล่องแล้ว','Printed and stuck on the box'],to:['ผู้รับ','To'],samplel:['ตัวอย่าง ห้ามใช้ส่งจริง','Sample, not for shipping'],
@@ -128,7 +128,7 @@ order:['เลขออเดอร์','Order'],time:['เวลาแพ็ค
 const CH={tt:['TikTok','#000'],sp:['Shopee','#ee4d2d'],lz:['Lazada','#4a1fd1'],ot:['Facebook','#1877f2']};
 const PACK=[['นก','Nok'],['เอ็ม','Em'],['ฝน','Fon']];
 const PR=[['เทปสะท้อนแสง 2 นิ้ว สีเหลือง','Reflective tape 2 in, yellow','#ffd21f'],['เทปสะท้อนแสง 2 นิ้ว สีแดง','Reflective tape 2 in, red','#e0202f'],['เทปสะท้อนแสง 1 นิ้ว สีขาว','Reflective tape 1 in, white','#e8ebf2'],['เทปผ้า 2 นิ้ว สีดำ','Cloth tape 2 in, black','#2a2c38'],['เทปผ้า 2 นิ้ว สีน้ำเงิน','Cloth tape 2 in, blue','#2450d6'],['เทปผ้า 3 นิ้ว สีเขียว','Cloth tape 3 in, green','#1d8a4c'],['เทปกาวสองหน้า 1 นิ้ว','Double-sided tape 1 in','#d9b98a'],['เทปตีเส้นพื้น สีส้ม','Floor marking tape, orange','#ff7a1a']];
-const DAY=864e5,KEEP=21,EVERY=300;
+const DAY=864e5,KEEP=21,EVERY=300,MAXQ=20;
 let S,L=0,tab=0,fc='all',fu='all',sel=new Set(),left=EVERY,cur=null,q='',armed=0,tt,store=true,view='';
 const t=k=>TX[k][L],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mid=(d=new Date())=>+new Date(d.getFullYear(),d.getMonth(),d.getDate());
@@ -164,8 +164,9 @@ function fresh(){
   S={n:1,o:[],who:S?.who??0,L,day:mid()};seedPack();
   [['tt',2,0,1,18],['sp',2,1,0,46],['lz',1,2,1,9],['sp',1,0,3,27],['tt',1,4,2,33],['tt',2,0,7,DAY/6e4*2],['sp',2,3,4,DAY/6e4*9],['lz',2,1,6,DAY/6e4*20]].forEach(([ch,st,who,p,ago])=>{const o=mk(ch,1,[[p,1+p%3]],0,ago+70);o.st=st;o.who=who%3;o.done=Date.now()-ago*6e4;o.photo=sampleShot(PR[p][2],o.no);S.o.push(o)});
 }
-const db=new Promise(r=>{try{const q=indexedDB.open('dsk-packing-demo',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
-async function save(){const d=await db,fail=()=>{if(store){store=false;toast(t('nostore'))}};if(!d)return fail();try{const x=d.transaction('s','readwrite');x.objectStore('s').put(S,'state');x.onabort=fail}catch{fail()}}
+const db=new Promise(r=>{setTimeout(()=>r(null),3000);try{const q=indexedDB.open('dsk-packing-demo',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const tabs=window.BroadcastChannel?new BroadcastChannel('dsk-packing-demo'):null;
+async function save(){const d=await db,fail=()=>{if(store){store=false;toast(t('nostore'))}};if(!d)return fail();try{const x=d.transaction('s','readwrite');x.objectStore('s').put(S,'state');x.onabort=fail;x.oncomplete=()=>tabs?.postMessage(1)}catch{fail()}}
 async function load(){const d=await db;if(!d)return null;return new Promise(r=>{try{const x=d.transaction('s').objectStore('s').get('state');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}catch{r(null)}})}
 function purge(){const old=Date.now()-KEEP*DAY;S.o.forEach(o=>{if(o.photo&&o.done<old)delete o.photo})}
 
@@ -259,12 +260,17 @@ document.addEventListener('change',async e=>{if(e.target.id!='cam')return;const 
   catch{show(`<h2>${t('badimg')}</h2><button class="big pri" data-again>${t('retake')}</button>`);document.querySelector('[data-again]').onclick=sheet}
   finally{URL.revokeObjectURL(u)}});
 $('dlg').addEventListener('close',()=>{cur=null;$('dlg').innerHTML='';render()});
+if(tabs)tabs.onmessage=async()=>{
+  const n=await load();if(!n?.o)return;S=n;
+  if(cur?.o){const o=S.o.find(o=>o.id==cur.o.id);if(!o||view=='sheet'&&o.st){shut();toast(t('taken'))}else cur.o=o}
+  render()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('online',time);addEventListener('offline',time);
 (async()=>{
   const old=await load();
   if(old?.o){S=old;L=S.L|0;if(S.day!=mid()){S.o=S.o.filter(o=>!o.seed);S.day=mid();seedPack()}purge()}else fresh();
   S.upd=Date.now();save();render();
-  setInterval(()=>{if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(1+Math.random()*2|0)}time()},1000);
+  setInterval(()=>{if(navigator.onLine===false)return time();if(--left<=0){if($('dlg').open)left=5;else arrive(list(0).length<MAXQ?1+Math.random()*2|0:0)}time()},1000);
 })();
 }
 </script></body></html>
